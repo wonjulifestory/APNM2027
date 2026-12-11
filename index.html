@@ -3364,12 +3364,25 @@
         return;
       }
 
+      if (currentTab === 'resortmap') {
+        main.innerHTML = `
+          <div class="floor-map-stage" style="padding:8px;">
+            <img src="./assets/paradise_city_map.jpg" alt="Paradise City Official Resort Map" style="width:100%;height:auto;display:block;border-radius:10px;" />
+          </div>
+          <div class="btn-grid" style="margin-top:12px;">
+            <a class="action-btn action-blue" target="_blank" rel="noopener" href="https://www.p-city.com/?language=EN">🏨 ${L('파라다이스시티 공식 홈페이지', 'Paradise City Website', 'パラダイスシティ公式', '百乐达斯城官网')}</a>
+            <a class="action-btn action-soft" href="tel:+8218338855">📞 +82-1833-8855</a>
+          </div>
+        `;
+        return;
+      }
+
       if (currentTab === 'secretariat') {
         main.innerHTML = `${buildSecretariatPageHTML()}`;
         return;
       }
 
-      // INFO / VENUE TAB — Large Clean 5-Button Hub
+      // INFO / VENUE TAB — Large Clean Button Hub
       main.innerHTML = `
         <button class="floor-map-cta" onclick="switchTab('welcome', 'venue')">
           <div class="floor-map-cta-title">Welcome Message</div>
@@ -3378,6 +3391,11 @@
 
         <button class="floor-map-cta" onclick="openVenueFloorMap('GRAND', 'venue')">
           <div class="floor-map-cta-title">${L('행사장 배치도', 'Venue Floor Map', '会場マップ', '会场平面图')}</div>
+          <span class="floor-map-cta-arrow">›</span>
+        </button>
+
+        <button class="floor-map-cta" onclick="switchTab('resortmap', 'venue')">
+          <div class="floor-map-cta-title">${L('행사장 안내도', 'Resort Guide Map', 'リゾート案内図', '度假村导览图')}</div>
           <span class="floor-map-cta-arrow">›</span>
         </button>
 
@@ -3482,6 +3500,7 @@
           venue:       { title: t.venueTitle, back: 'home', backLabel: t.navHome },
           live:        { title: L('실시간 현황', 'Live Rooms', '進行状況', '实时动态'), back: 'home', backLabel: t.navHome },
           map:         { title: L('행사장 배치도', 'Venue Floor Map', '会場マップ', '会场平面图'), back: backTargetTab, backLabel: backTargetTab === 'venue' ? t.navInfo : t.navHome },
+          resortmap:   { title: L('행사장 안내도', 'Resort Guide Map', 'リゾート案内図', '度假村导览图'), back: 'venue', backLabel: t.navInfo },
           weather:     { title: L('지역 날씨', 'Local Weather', '現地天気', '当地天气'), back: 'home', backLabel: t.navHome },
           welcome:     { title: 'Welcome Message', back: 'venue', backLabel: t.navInfo },
           directions:  { title: L('오시는 길', 'Directions & Shuttle', 'アクセス・シャトル', '交通与班车'), back: 'venue', backLabel: t.navInfo },
