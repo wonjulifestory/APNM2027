@@ -1570,7 +1570,7 @@
         programSub: '',
         myTitle: '내 스케줄',
         mySub: '',
-        venueTitle: '행사 정보',
+        venueTitle: 'APNM 2027 정보',
         venueSub: '',
         searchPlaceholder: '연자(강사) 이름, 좌장, 세션·주제 검색 (예: Talley, Fass, 이광재)',
         searchAllDaysHint: '전체 일정(Day 1–3) 검색 결과',
@@ -1670,7 +1670,7 @@
         programSub: '',
         myTitle: 'My Schedule',
         mySub: '',
-        venueTitle: 'Venue & Info',
+        venueTitle: 'APNM 2027 Info',
         venueSub: '',
         searchPlaceholder: 'Search speaker, chair, session, topic (e.g. Talley, Fass)',
         searchAllDaysHint: 'Search results across all days (Day 1–3)',
@@ -1770,7 +1770,7 @@
         programSub: '',
         myTitle: 'マイスケジュール',
         mySub: '',
-        venueTitle: '会場・案内',
+        venueTitle: 'APNM 2027 案内',
         venueSub: '',
         searchPlaceholder: '演者・座長・セッション検索 (例: Talley, Fass)',
         searchAllDaysHint: '全日程 (Day 1–3) 検索結果',
@@ -1870,7 +1870,7 @@
         programSub: '',
         myTitle: '我的日程',
         mySub: '',
-        venueTitle: '会场信息',
+        venueTitle: 'APNM 2027 信息',
         venueSub: '',
         searchPlaceholder: '搜索讲者、主持或主题 (如: Talley, Fass)',
         searchAllDaysHint: '全部日程 (Day 1–3) 搜索结果',
@@ -2775,6 +2775,50 @@
       switchTab('map', fromTab || (currentTab === 'venue' ? 'venue' : 'home'));
     }
 
+    function buildWelcomePageHTML() {
+      return `
+        <section class="venue-card">
+          <div class="venue-body" style="font-size:13.5px;line-height:1.75;color:#1E293B;">
+            <div style="font-size:17px;font-weight:900;color:#1D2088;margin-bottom:12px;">Dear Colleagues and Friends,</div>
+
+            <p style="margin:0 0 12px;">
+              On behalf of the Korean Society of Neurogastroenterology and Motility (KSNM), it is our great pleasure and honor to invite you to <b>APNM 2027</b> — the 14th Asian Postgraduate Course on Neurogastroenterology and Motility, held in conjunction with the 38th Annual Conference of the Korean Society of Neurogastroenterology and Motility.
+            </p>
+            <p style="margin:0 0 12px;">
+              The congress will be held at <b>Paradise City, Incheon, Korea, from April 1 to 3, 2027</b>, amid the beauty of the spring season. Since its inception in 2001, APNM has grown into one of the most influential gatherings for advancing knowledge and fostering collaboration in the field of neurogastroenterology and motility. Building on the success and legacy of previous congresses, APNM 2027 will offer a dynamic platform for sharing the latest scientific developments, clinical insights, and innovative research.
+            </p>
+            <p style="margin:0 0 12px;">
+              With <b>"From Rome V to Practice: New Concepts in DGBI"</b> as its guiding theme, APNM 2027 will feature distinguished speakers from Korea and abroad, offering an engaging scientific journey — from invited lectures and abstract presentations to interactive sessions and valuable opportunities to connect with colleagues across the region.
+            </p>
+            <p style="margin:0 0 12px;">
+              To encourage active participation from around the world, we are preparing a variety of awards to support researchers and healthcare professionals in presenting their work on this international stage. We are also delighted to welcome you to Incheon — Korea's gateway to the world, offering accessibility, modern infrastructure, and rich cultural heritage, with Incheon International Airport just minutes away for your convenience.
+            </p>
+            <p style="margin:0 0 18px;font-weight:700;color:#1D2088;">
+              We look forward to welcoming you to APNM 2027 in Incheon!
+            </p>
+
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding-top:14px;border-top:1px solid #E2E8F0;">
+              <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:12px 10px;text-align:center;">
+                <img src="./assets/welcome/Moo_In_Park.jpg" alt="Moo In Park" style="width:78px;height:96px;object-fit:cover;border-radius:10px;display:block;margin:0 auto 8px;" />
+                <img src="./assets/welcome/Moo_In_Park_sign.png" alt="Signature" style="height:26px;width:auto;display:block;margin:0 auto 6px;" />
+                <div style="font-size:13.5px;font-weight:900;color:#0F172A;">Moo In Park</div>
+                <div style="font-size:11.5px;font-weight:700;color:#008CD6;margin-top:2px;">President</div>
+                <div style="font-size:10.5px;color:#64748B;line-height:1.35;margin-top:2px;">Korean Society of Neurogastroenterology and Motility</div>
+              </div>
+
+              <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:12px 10px;text-align:center;">
+                <img src="./assets/welcome/Sang_Kil_Lee.jpg" alt="Sang Kil Lee" style="width:78px;height:96px;object-fit:cover;border-radius:10px;display:block;margin:0 auto 8px;" />
+                <img src="./assets/welcome/Sang_Kil_Lee_sign.png" alt="Signature" style="height:26px;width:auto;display:block;margin:0 auto 6px;" />
+                <div style="font-size:13.5px;font-weight:900;color:#0F172A;">Sang Kil Lee</div>
+                <div style="font-size:11.5px;font-weight:700;color:#008CD6;margin-top:2px;">Vice President</div>
+                <div style="font-size:10.5px;color:#64748B;line-height:1.35;margin-top:2px;">Korean Society of Neurogastroenterology and Motility</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
     function buildGeneralInfoPageHTML() {
       return `
         <div class="hall-box" style="margin-top:0;">
@@ -3162,7 +3206,7 @@
                         <line x1="12" y1="8" x2="12.01" y2="8"></line>
                       </svg>
                     </span>
-                    <span class="ipbm-tile-head"><span class="ipbm-tile-kicker">${L('정보', 'Info', '会場案内', '会议信息')}</span></span>
+                    <span class="ipbm-tile-head"><span class="ipbm-tile-kicker">${L('APNM 2027 정보', 'APNM 2027 Info', 'APNM 2027 案内', 'APNM 2027 信息')}</span></span>
                   </button>
                 </div>
               </div>
@@ -3314,13 +3358,23 @@
         return;
       }
 
+      if (currentTab === 'welcome') {
+        main.innerHTML = `${buildWelcomePageHTML()}`;
+        return;
+      }
+
       if (currentTab === 'secretariat') {
         main.innerHTML = `${buildSecretariatPageHTML()}`;
         return;
       }
 
-      // INFO / VENUE TAB — Large Clean 4-Button Hub
+      // INFO / VENUE TAB — Large Clean 5-Button Hub
       main.innerHTML = `
+        <button class="floor-map-cta" onclick="switchTab('welcome', 'venue')">
+          <div class="floor-map-cta-title">Welcome Message</div>
+          <span class="floor-map-cta-arrow">›</span>
+        </button>
+
         <button class="floor-map-cta" onclick="openVenueFloorMap('GRAND', 'venue')">
           <div class="floor-map-cta-title">${L('행사장 배치도', 'Venue Floor Map', '会場マップ', '会场平面图')}</div>
           <span class="floor-map-cta-arrow">›</span>
@@ -3428,6 +3482,7 @@
           live:        { title: L('실시간 현황', 'Live Rooms', '進行状況', '实时动态'), back: 'home', backLabel: t.navHome },
           map:         { title: L('행사장 배치도', 'Venue Floor Map', '会場マップ', '会场平面图'), back: backTargetTab, backLabel: backTargetTab === 'venue' ? t.navInfo : t.navHome },
           weather:     { title: L('지역 날씨', 'Local Weather', '現地天気', '当地天气'), back: 'home', backLabel: t.navHome },
+          welcome:     { title: 'Welcome Message', back: 'venue', backLabel: t.navInfo },
           directions:  { title: L('오시는 길', 'Directions & Shuttle', 'アクセス・シャトル', '交通与班车'), back: 'venue', backLabel: t.navInfo },
           general:     { title: L('일반 안내', 'General Information', '一般案内', '实用信息'), back: 'venue', backLabel: t.navInfo },
           secretariat: { title: L('홈페이지 · 사무국', 'Website & Secretariat', '公式サイト・事務局', '官网与秘书处'), back: 'venue', backLabel: t.navInfo }
