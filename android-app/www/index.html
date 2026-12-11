@@ -799,29 +799,32 @@
     }
     .floor-map-cta {
       width: 100%;
-      border: none;
-      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 6px;
       padding: 15px 18px;
-      margin-bottom: 12px;
-      background: linear-gradient(135deg, #1D2088 0%, #008CD6 100%);
+      margin-bottom: 10px;
+      background: #008CD6;
       color: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(29, 32, 136, 0.22);
       text-align: left;
-      transition: transform 0.12s ease, filter 0.12s ease;
+      transition: background 0.12s ease, color 0.12s ease;
     }
     .floor-map-cta:active {
-      transform: scale(0.985);
-      filter: brightness(1.06);
+      background: #0077B8;
+      color: #FFF200;
+    }
+    .floor-map-cta:active .floor-map-cta-title {
+      color: #FFF200;
     }
     .floor-map-cta-title {
       font-size: 16px;
-      font-weight: 900;
+      font-weight: 700;
       letter-spacing: -0.02em;
+      color: #FFFFFF;
     }
     .floor-map-cta-sub {
       font-size: 12px;
@@ -1290,68 +1293,65 @@
     }
     .ipbm-tile-dock {
       flex-shrink: 0;
-      background: #18171B;
-      padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
+      background: #008CD6;
+      padding: 0 0 env(safe-area-inset-bottom);
+      border-top: 1px solid rgba(255, 255, 255, 0.45);
     }
 
-    /* 2x3 Sleek High-Contrast Tiles (6-Button Home Dock) */
+    /* Official apnm.kr Nav Bar Style (Flat #008CD6 + 1px Crisp Dividers + Bold Centered White/Yellow Text) */
     .ipbm-tile-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 7px;
+      gap: 1px;
+      background: rgba(255, 255, 255, 0.38);
     }
     .ipbm-tile {
-      height: 50px;
-      border-radius: 11px;
-      padding: 0 12px;
-      background: #374151;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      height: 54px;
+      border-radius: 0;
+      padding: 0 10px;
+      background: #008CD6;
+      border: none;
       color: #FFFFFF;
       display: flex;
       flex-direction: row;
       align-items: center;
-      justify-content: flex-start;
-      gap: 8px;
-      text-align: left;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
       position: relative;
       cursor: pointer;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
-      transition: transform 0.12s ease, filter 0.12s ease;
+      box-shadow: none;
+      transition: background 0.12s ease, color 0.12s ease;
     }
-    .ipbm-tile.t-program { background: #B4284B; }
-    .ipbm-tile.t-my      { background: #9A5B0B; }
-    .ipbm-tile.t-live    { background: #0A6F5A; }
-    .ipbm-tile.t-map     { background: #5B2E8A; }
-    .ipbm-tile.t-weather { background: #B0441B; }
-    .ipbm-tile.t-info    { background: #374151; }
-    .ipbm-tile:active { transform: scale(0.975); filter: brightness(1.1); }
+    .ipbm-tile:active {
+      background: #0077B8;
+      color: #FFF200;
+    }
+    .ipbm-tile:active .ipbm-tile-kicker {
+      color: #FFF200;
+    }
     .ipbm-tile-head {
       min-width: 0;
-      flex: 1;
     }
     .ipbm-tile-kicker {
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 700;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.02em;
       line-height: 1.15;
       color: #FFFFFF;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
     }
     .ipbm-tile-ico {
-      opacity: 0.92;
-      color: #FFFFFF;
-      line-height: 0;
-      flex-shrink: 0;
+      display: none;
     }
     .ipbm-tile-badge {
-      background: #FFD553;
-      color: #18171B;
-      font-size: 11px;
+      background: #FFF200;
+      color: #005A8D;
+      font-size: 11.5px;
       font-weight: 800;
-      padding: 2px 6px;
+      padding: 1px 6px;
       border-radius: 999px;
       min-width: 20px;
       text-align: center;
@@ -3307,35 +3307,35 @@
         return;
       }
 
-      // INFO / VENUE TAB — Clean 3-Button Hub
+      // INFO / VENUE TAB — Official apnm.kr Flat #008CD6 Button Hub
       main.innerHTML = `
-        <button class="floor-map-cta" style="background:linear-gradient(135deg,#5B2E8A 0%,#7E44B8 100%);" onclick="openVenueFloorMap('GRAND')">
+        <button class="floor-map-cta" onclick="openVenueFloorMap('GRAND')">
           <div>
-            <div class="floor-map-cta-title">🗺 ${L('행사장 배치도', 'Venue Floor Map', '会場マップ', '会场平面图')}</div>
-            <div class="floor-map-cta-sub">${L('Grand Ballroom B+C · Emerald A+B · 등록/포스터 (1층)', 'Grand Ballroom B+C · Emerald A+B · Foyer (1F)', 'Grand Ballroom B+C · Emerald A+B · ロビー (1F)', 'Grand Ballroom B+C · Emerald A+B · 注册大厅 (1F)')}</div>
+            <div class="floor-map-cta-title">${L('행사장 배치도', 'Venue Floor Map', '会場マップ', '会场平面图')}</div>
+            <div class="floor-map-cta-sub">${L('Grand Ballroom B+C · Emerald A+B · 리조트 전체', 'Grand Ballroom B+C · Emerald A+B · Resort Map', 'Grand Ballroom B+C · Emerald A+B · 全体図', 'Grand Ballroom B+C · Emerald A+B · 全景图')}</div>
           </div>
           <span class="floor-map-cta-arrow">›</span>
         </button>
 
-        <button class="floor-map-cta" style="background:linear-gradient(135deg,#0A6F5A 0%,#14947A 100%);" onclick="openDirectionsSheet()">
+        <button class="floor-map-cta" onclick="openDirectionsSheet()">
           <div>
-            <div class="floor-map-cta-title">🚌 ${L('오시는 길', 'Directions & Shuttle', 'アクセス・シャトル', '交通与班车')}</div>
-            <div class="floor-map-cta-sub">${L('인천공항 셔틀버스 · 호텔 셔틀버스 · 지도', 'Airport Shuttle · Hotel Shuttle · Maps', '仁川空港シャトル · ホテルシャトル · 地図', '仁川机场班车 · 酒店班车 · 地图')}</div>
+            <div class="floor-map-cta-title">${L('오시는 길', 'Directions & Shuttle', 'アクセス・シャトル', '交通与班车')}</div>
+            <div class="floor-map-cta-sub">${L('인천공항 셔틀버스 · 자가용 · 대중교통', 'Airport Shuttle · Car · Public Transit', '仁川空港シャトル · お車 · 公共交通', '仁川机场班车 · 自驾 · 公共交通')}</div>
           </div>
           <span class="floor-map-cta-arrow">›</span>
         </button>
 
-        <button class="floor-map-cta" style="background:linear-gradient(135deg,#9A5B0B 0%,#C47C1A 100%);" onclick="openGeneralInfoSheet()">
+        <button class="floor-map-cta" onclick="openGeneralInfoSheet()">
           <div>
-            <div class="floor-map-cta-title">ℹ️ ${L('일반 안내 (한국 방문)', 'General Information', '一般案内 (韓国情報)', '实用信息 (韩国指南)')}</div>
+            <div class="floor-map-cta-title">${L('일반 안내 (한국 방문)', 'General Information', '一般案内 (韓国情報)', '实用信息 (韩国指南)')}</div>
             <div class="floor-map-cta-sub">${L('시차 · 화폐/면세 · 전압 220V · 긴급전화', 'Time Zone · Currency/VAT · 220V · Emergency', '時差 · 通貨/免税 · 220V · 緊急連絡先', '时区 · 货币/退税 · 220V · 紧急电话')}</div>
           </div>
           <span class="floor-map-cta-arrow">›</span>
         </button>
 
-        <button class="floor-map-cta" style="background:linear-gradient(135deg,#374151 0%,#526071 100%);" onclick="openSecretariatSheet()">
+        <button class="floor-map-cta" onclick="openSecretariatSheet()">
           <div>
-            <div class="floor-map-cta-title">🌐 ${L('홈페이지 · 사무국', 'Website & Secretariat', '公式サイト・事務局', '官网与秘书处')}</div>
+            <div class="floor-map-cta-title">${L('홈페이지 · 사무국', 'Website & Secretariat', '公式サイト・事務局', '官网与秘书处')}</div>
             <div class="floor-map-cta-sub">${L('apnm.kr 공식 홈페이지 · 사무국 문의', 'apnm.kr Official Site · Secretariat Email', 'apnm.kr 公式サイト · 事務局お問い合わせ', 'apnm.kr 官方网站 · 秘书处邮箱')}</div>
           </div>
           <span class="floor-map-cta-arrow">›</span>
