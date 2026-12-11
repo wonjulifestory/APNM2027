@@ -103,16 +103,17 @@
     }
 
     .dday-pill {
-      font-size: 11px;
-      font-weight: 800;
+      font-size: 15.5px;
+      font-weight: 900;
       color: var(--apnm-indigo);
       background: #EBF6FC;
-      border: 1px solid #BCE3F8;
-      padding: 3px 8px;
+      border: 1.5px solid #90D4F7;
+      padding: 5px 12px;
       border-radius: 999px;
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
     }
     .dday-pill.is-live {
       background: #E11D48;
@@ -142,6 +143,18 @@
     .lang-btn:active {
       background: var(--apnm-blue);
       color: #FFFFFF;
+    }
+    .lang-select {
+      border: 1.5px solid var(--apnm-blue);
+      background: #FFFFFF;
+      color: var(--apnm-indigo);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 5px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      outline: none;
+      max-width: 96px;
     }
 
     /* Official APNM Blue Accent Strip */
@@ -1469,7 +1482,12 @@
         </div>
         <div class="header-actions">
           <button class="lang-btn" style="padding:5px 9px;" onclick="forceRefresh()" title="Refresh" aria-label="Refresh">↻</button>
-          <button id="langToggleBtn" class="lang-btn" onclick="toggleLang()">EN</button>
+          <select id="langSelect" class="lang-select" aria-label="Language" onchange="setLang(this.value)">
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+            <option value="zh">中文</option>
+            <option value="ko">한국어</option>
+          </select>
         </div>
       </div>
 
@@ -1502,6 +1520,13 @@
     const STORAGE_KEY_LANG = 'apnm2027_lang_v1';
 
     let lang = localStorage.getItem(STORAGE_KEY_LANG) || 'ko';
+    if (!['ko', 'en', 'ja', 'zh'].includes(lang)) lang = 'ko';
+    function L(ko, en, ja, zh) {
+      if (lang === 'ko') return ko;
+      if (lang === 'ja') return ja || en;
+      if (lang === 'zh') return zh || en;
+      return en;
+    }
     let currentTab = 'home'; // Start on Home screen with Program / My Schedule / Info icons
     let selectedDay = 2;
     let mySelectedDay = 2;
@@ -1721,6 +1746,206 @@
         footerOrg: 'The Korean Society of Neurogastroenterology and Motility (KSNM)',
         footerAddr: 'Secretariat (People-X): 16, Yeoksam-ro 17-gil, Gangnam-gu, Seoul · +82-2-566-5058',
         installGuideBtn: '📲 Add to Home Screen Guide'
+      },
+      ja: {
+        navHome: 'ホーム',
+        navProgram: 'プログラム',
+        navMy: 'マイ予定',
+        navInfo: '案内',
+        homeFullTitle: '第14回アジア神経消化器病・運動学会研修コース\n第38回大韓消化器機能性疾患・運動学会学術大会',
+        homeMeta: '2027年4月1日(木)–3日(土) · 仁川パラダイスシティ',
+        tileProgram: 'プログラム',
+        tileProgramSub: '全日程',
+        tileMy: 'マイ予定',
+        tileMySub: '保存済み',
+        tileInfo: '案内',
+        tileInfoSub: '会場・交通',
+        quickDayHeading: '日程別プログラム',
+        programTitle: '学術プログラム',
+        programSub: '',
+        myTitle: 'マイスケジュール',
+        mySub: '',
+        venueTitle: '会場・案内',
+        venueSub: '',
+        searchPlaceholder: '演者・座長・セッション検索 (例: Talley, Fass)',
+        searchAllDaysHint: '全日程 (Day 1–3) 検索結果',
+        allRooms: '全会場',
+        aiBadge: 'AI同時通訳',
+        liveNow: '進行中',
+        upNext: '次の予定',
+        beforeEvent: '開催予定',
+        afterEvent: '終了',
+        afterEventMsg: 'APNM 2027は終了しました。プログラムは引き続き閲覧できます。',
+        startsInMin: '分後開始',
+        simPreview: '▶ 進行中プレビュー',
+        simExit: '✕ 現在時刻に戻る',
+        simTag: 'デモ',
+        conflict: '時間重複',
+        details: '詳細 ›',
+        days: {
+          1: { short: 'Day 1', date: '4/1 (木)' },
+          2: { short: 'Day 2', date: '4/2 (金)' },
+          3: { short: 'Day 3', date: '4/3 (土)' }
+        },
+        savedUnit: '件',
+        emptyMy: 'この日に保存されたセッションはまだありません。\nプログラムで★を押して追加してください。',
+        goProgram: 'プログラムを見る',
+        noSearch: '一致するセッションがありません。',
+        thTime: '日時',
+        thRoom: '会場',
+        thLang: '言語',
+        thChairs: '座長',
+        thTalks: '講演一覧',
+        addToMy: '★ マイ予定に追加',
+        removeFromMy: 'マイ予定から削除',
+        toastAdded: 'マイ予定に追加しました',
+        toastRemoved: 'マイ予定から削除しました',
+        toastCopied: '住所をコピーしました',
+        iosInstall: '📲 iPhone: 共有(↑) →「ホーム画面に追加」',
+        androidInstall: '📲 ホーム画面にAPNM 2027アプリを追加',
+        installBtn: 'インストール',
+        venueKicker: 'CONGRESS VENUE',
+        venueName: 'パラダイスシティ仁川 (Paradise City)',
+        venueAddr: '仁川広域市中区永宗海岸南路321番キル186',
+        openGoogleMap: 'Googleマップ',
+        openNaverMap: 'Naverマップ',
+        openKakaoMap: 'Kakaoマップ',
+        copyAddr: '住所コピー',
+        hallsTitle: '会場案内 (1F)',
+        grandDesc: '4/2–4/3 メインセッション (Grand Ballroom B+C)',
+        emeraldDesc: '4/1–4/3 並行セッション・レセプション (Emerald A+B)',
+        shuttleTitle: '仁川空港無料シャトルバス',
+        shuttleInterval: '約20分間隔',
+        shuttleT1: '第1ターミナル (T1): 1階 3C / 14C 乗場',
+        shuttleT2: '第2ターミナル (T2): 1階 2A 乗場',
+        shuttleDrop: '降車: ホテルパラダイス1階ロビー',
+        officialTitle: '公式サイト・事務局',
+        openWeb: 'apnm.kr を開く ↗',
+        emailSec: '事務局メール',
+        heroSub: '第14回アジア神経消化器病・運動学会研修コース',
+        heroDateVenue: '2027. 4. 1(木) – 4. 3(土) | 仁川パラダイスシティ',
+        tileProgramK: 'PROGRAM',
+        tileProgramS: '学術プログラム',
+        tileMyK: 'MY SCHEDULE',
+        tileMyS: 'マイ予定',
+        tileSpeakersK: 'SPEAKERS',
+        tileSpeakersS: '招待演者',
+        tileInfoK: 'INFO',
+        tileInfoS: '会場・交通案内',
+        secKeyDates: '主要日程',
+        secLive: '会場別リアルタイム状況',
+        secSpeakers: '招待演者',
+        speakerAction: '講演を見る ›',
+        secNews: 'お知らせ',
+        secNewsletter: 'ニュースレター',
+        ctaWelcomeK: 'WELCOME',
+        ctaWelcomeS: 'ご挨拶',
+        ctaRegK: 'REGISTRATION',
+        ctaRegS: '事前登録案内',
+        closedLabel: '締切',
+        footerOrg: '大韓消化器機能性疾患・運動学会 (KSNM)',
+        footerAddr: '事務局 (People-X): +82-2-566-5058',
+        installGuideBtn: '📲 ホーム画面への追加方法'
+      },
+      zh: {
+        navHome: '首页',
+        navProgram: '日程',
+        navMy: '我的日程',
+        navInfo: '信息',
+        homeFullTitle: '第14届亚洲神经胃肠病与动力学会进修课程\n第38届韩国消化道功能性疾病与动力学会年会',
+        homeMeta: '2027年4月1日(周四)–3日(周六) · 仁川百乐达斯城',
+        tileProgram: '学术日程',
+        tileProgramSub: '完整日程表',
+        tileMy: '我的日程',
+        tileMySub: '已收藏会议',
+        tileInfo: '会议信息',
+        tileInfoSub: '交通与会场',
+        quickDayHeading: '按日期查看日程',
+        programTitle: '学术日程',
+        programSub: '',
+        myTitle: '我的日程',
+        mySub: '',
+        venueTitle: '会场信息',
+        venueSub: '',
+        searchPlaceholder: '搜索讲者、主持或主题 (如: Talley, Fass)',
+        searchAllDaysHint: '全部日程 (Day 1–3) 搜索结果',
+        allRooms: '全部会场',
+        aiBadge: 'AI 同声传译',
+        liveNow: '正在进行',
+        upNext: '即将开始',
+        beforeEvent: '即将召开',
+        afterEvent: '已结束',
+        afterEventMsg: 'APNM 2027 大会已圆满结束，您仍可浏览全部日程。',
+        startsInMin: '分钟后开始',
+        simPreview: '▶ 模拟进行中',
+        simExit: '✕ 返回当前时间',
+        simTag: '演示',
+        conflict: '时间冲突',
+        details: '详情 ›',
+        days: {
+          1: { short: 'Day 1', date: '4/1 (周四)' },
+          2: { short: 'Day 2', date: '4/2 (周五)' },
+          3: { short: 'Day 3', date: '4/3 (周六)' }
+        },
+        savedUnit: '场',
+        emptyMy: '当天尚未收藏会议。\n请在学术日程中点击 ★ 收藏感兴趣的场次！',
+        goProgram: '浏览日程',
+        noSearch: '未找到匹配的会议。',
+        thTime: '时间',
+        thRoom: '会场',
+        thLang: '语言',
+        thChairs: '主持',
+        thTalks: '报告列表',
+        addToMy: '★ 加入我的日程',
+        removeFromMy: '移出我的日程',
+        toastAdded: '已加入我的日程',
+        toastRemoved: '已移出我的日程',
+        toastCopied: '地址已复制',
+        iosInstall: '📲 iPhone: 点击分享(↑) →“添加到主屏幕”',
+        androidInstall: '📲 将 APNM 2027 添加到手机主屏幕',
+        installBtn: '安装',
+        venueKicker: 'CONGRESS VENUE',
+        venueName: '仁川百乐达斯城 (Paradise City)',
+        venueAddr: '仁川广域市中区永宗海岸南路321号街186',
+        openGoogleMap: '谷歌地图',
+        openNaverMap: 'Naver地图',
+        openKakaoMap: 'Kakao地图',
+        copyAddr: '复制地址',
+        hallsTitle: '会场分布 (1F)',
+        grandDesc: '4/2–4/3 主会场 (Grand Ballroom B+C)',
+        emeraldDesc: '4/1–4/3 分会场及晚宴 (Emerald A+B)',
+        shuttleTitle: '仁川机场免费班车',
+        shuttleInterval: '约20分钟一班',
+        shuttleT1: '1号航站楼 (T1): 1层 3C / 14C 站台',
+        shuttleT2: '2号航站楼 (T2): 1层 2A 站台',
+        shuttleDrop: '下车点: 百乐达斯酒店1层大堂',
+        officialTitle: '官网与秘书处',
+        openWeb: '访问 apnm.kr ↗',
+        emailSec: '联系秘书处',
+        heroSub: '第14届亚洲神经胃肠病与动力学会进修课程',
+        heroDateVenue: '2027. 4. 1(四) – 4. 3(六) | 仁川百乐达斯城',
+        tileProgramK: 'PROGRAM',
+        tileProgramS: '学术日程',
+        tileMyK: 'MY SCHEDULE',
+        tileMyS: '我的日程',
+        tileSpeakersK: 'SPEAKERS',
+        tileSpeakersS: '特邀讲者',
+        tileInfoK: 'INFO',
+        tileInfoS: '交通与信息',
+        secKeyDates: '重要日期',
+        secLive: '各会场实时动态',
+        secSpeakers: '特邀讲者',
+        speakerAction: '查看报告 ›',
+        secNews: '大会公告',
+        secNewsletter: '电子简报',
+        ctaWelcomeK: 'WELCOME',
+        ctaWelcomeS: '欢迎辞',
+        ctaRegK: 'REGISTRATION',
+        ctaRegS: '注册指南',
+        closedLabel: '已截止',
+        footerOrg: '韩国消化道功能性疾病与动力学会 (KSNM)',
+        footerAddr: '秘书处 (People-X): +82-2-566-5058',
+        installGuideBtn: '📲 添加到主屏幕指南'
       }
     };
 
@@ -2253,8 +2478,9 @@
       document.getElementById('detailBackdrop').classList.add('open');
     }
 
-    function toggleLang() {
-      lang = lang === 'ko' ? 'en' : 'ko';
+    function setLang(newLang) {
+      if (!['ko', 'en', 'ja', 'zh'].includes(newLang)) return;
+      lang = newLang;
       try { localStorage.setItem(STORAGE_KEY_LANG, lang); } catch (_) {}
       render();
       updateInstallBanner();
@@ -2437,11 +2663,10 @@
 
     function openDirectionsSheet() {
       const t = T[lang];
-      const isKo = lang === 'ko';
       document.getElementById('detailContent').innerHTML = `
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
-          <h2 style="font-size:17px;font-weight:900;color:#1D2088;margin:0;">🚌 ${isKo ? '오시는 길' : 'Directions & Shuttle'}</h2>
-          <button class="sheet-home-btn" onclick="closeDetail()">← ${isKo ? '닫기' : 'Close'}</button>
+          <h2 style="font-size:17px;font-weight:900;color:#1D2088;margin:0;">🚌 ${L('오시는 길', 'Directions & Shuttle', 'アクセス・シャトル', '交通与班车')}</h2>
+          <button class="sheet-home-btn" onclick="closeDetail()">← ${L('닫기', 'Close', '閉じる', '关闭')}</button>
         </div>
 
         <div class="hall-box" style="margin-top:0;">
@@ -2460,25 +2685,25 @@
 
         <div class="hall-box">
           <div class="hall-title">
-            <span>✈️ ${isKo ? '인천공항 셔틀버스' : 'Incheon Airport Shuttle'}</span>
-            <span class="ai-badge">${isKo ? '무료' : 'Free'}</span>
+            <span>✈️ ${L('인천공항 셔틀버스', 'Incheon Airport Shuttle', '仁川空港シャトルバス', '仁川机场班车')}</span>
+            <span class="ai-badge">${L('무료', 'Free', '無料', '免费')}</span>
           </div>
           <div class="hall-desc" style="line-height:1.7;">
-            <div>• <b>${isKo ? '제1여객터미널 (T1)' : 'Terminal 1 (T1)'}</b>: ${isKo ? '1층 입국장 3C / 14C 승강장 (약 15~20분 간격 · 소요 약 5~10분)' : '1F Arrivals Gate 3C / 14C (Every 15–20 min · ~5–10 min ride)'}</div>
-            <div>• <b>${isKo ? '제2여객터미널 (T2)' : 'Terminal 2 (T2)'}</b>: ${isKo ? '1층 입국장 2A 승강장 (약 30분 간격 · 소요 약 15~20분)' : '1F Arrivals Gate 2A (Every 30 min · ~15–20 min ride)'}</div>
-            <div>• <b>${isKo ? '공항철도 (AREX)' : 'AREX Train'}</b>: ${isKo ? '인천공항1터미널역 하차 후 셔틀버스 연계' : 'Transfer to free shuttle at Incheon Airport T1 Station'}</div>
+            <div>• <b>${L('제1여객터미널 (T1)', 'Terminal 1 (T1)', '第1ターミナル (T1)', '1号航站楼 (T1)')}</b>: ${L('1층 입국장 3C / 14C 승강장 (약 15~20분 간격 · 소요 약 5~10분)', '1F Arrivals Gate 3C / 14C (Every 15–20 min · ~5–10 min ride)', '1階到着ロビー 3C / 14C 乗場 (約15〜20分間隔 · 所要約5〜10分)', '1层到达大厅 3C / 14C 站台 (约15–20分钟一班 · 车程约5–10分钟)')}</div>
+            <div>• <b>${L('제2여객터미널 (T2)', 'Terminal 2 (T2)', '第2ターミナル (T2)', '2号航站楼 (T2)')}</b>: ${L('1층 입국장 2A 승강장 (약 30분 간격 · 소요 약 15~20분)', '1F Arrivals Gate 2A (Every 30 min · ~15–20 min ride)', '1階到着ロビー 2A 乗場 (約30分間隔 · 所要約15〜20分)', '1层到达大厅 2A 站台 (约30分钟一班 · 车程约15–20分钟)')}</div>
+            <div>• <b>${L('공항철도 (AREX)', 'AREX Train', '空港鉄道 (AREX)', '机场铁路 (AREX)')}</b>: ${L('인천공항1터미널역 하차 후 셔틀버스 연계', 'Transfer to free shuttle at Incheon Airport T1 Station', '仁川空港第1ターミナル駅下車後シャトル乗換', '在仁川机场1号航站楼站换乘免费班车')}</div>
           </div>
         </div>
 
         <div class="hall-box">
           <div class="hall-title">
-            <span>🏨 ${isKo ? '호텔 셔틀버스 (파라다이스시티)' : 'Hotel Shuttle (Paradise City)'}</span>
-            <span class="ai-badge">${isKo ? '매일 운행' : 'Daily'}</span>
+            <span>🏨 ${L('호텔 셔틀버스 (파라다이스시티)', 'Hotel Shuttle (Paradise City)', 'ホテルシャトルバス (パラダイスシティ)', '酒店班车 (百乐达斯城)')}</span>
+            <span class="ai-badge">${L('매일 운행', 'Daily', '毎日運行', '每日运营')}</span>
           </div>
           <div class="hall-desc" style="line-height:1.7;">
-            <div>• <b>${isKo ? '운행 구간' : 'Route'}</b>: ${isKo ? '파라다이스시티(호텔 1층 로비) ↔ 인천공항 T1(3C·14C) ↔ T2(2A)' : 'Paradise City (1F Hotel Lobby) ↔ Incheon Airport T1 & T2'}</div>
-            <div>• <b>${isKo ? '운행 시간' : 'Hours'}</b>: ${isKo ? '05:00 ~ 23:00 (무료 탑승)' : '05:00 – 23:00 (Complimentary)'}</div>
-            <div>• <b>${isKo ? '하차 위치' : 'Drop-off'}</b>: ${isKo ? '호텔 파라다이스 1층 로비 (컨벤션 1층 학술장 직결)' : 'Hotel Paradise 1F Lobby (Direct access to 1F Convention Halls)'}</div>
+            <div>• <b>${L('운행 구간', 'Route', '運行区間', '运营路线')}</b>: ${L('파라다이스시티(호텔 1층 로비) ↔ 인천공항 T1(3C·14C) ↔ T2(2A)', 'Paradise City (1F Hotel Lobby) ↔ Incheon Airport T1 & T2', 'パラダイスシティ(1階ロビー) ↔ 仁川空港 T1・T2', '百乐达斯城(酒店1层大堂) ↔ 仁川机场 T1 · T2')}</div>
+            <div>• <b>${L('운행 시간', 'Hours', '運行時間', '运营时间')}</b>: ${L('05:00 ~ 23:00 (무료 탑승)', '05:00 – 23:00 (Complimentary)', '05:00〜23:00 (無料乗車)', '05:00 – 23:00 (免费乘坐)')}</div>
+            <div>• <b>${L('하차 위치', 'Drop-off', '降車場所', '下车位置')}</b>: ${L('호텔 파라다이스 1층 로비 (컨벤션 1층 학술장 직결)', 'Hotel Paradise 1F Lobby (Direct access to 1F Convention Halls)', 'ホテルパラダイス1階ロビー (1階コンベンション直結)', '百乐达斯酒店1层大堂 (直通1层会场)')}</div>
           </div>
         </div>
       `;
@@ -2487,18 +2712,17 @@
 
     function openSecretariatSheet() {
       const t = T[lang];
-      const isKo = lang === 'ko';
       document.getElementById('detailContent').innerHTML = `
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
-          <h2 style="font-size:17px;font-weight:900;color:#1D2088;margin:0;">🌐 ${isKo ? '홈페이지 · 사무국' : 'Website & Secretariat'}</h2>
-          <button class="sheet-home-btn" onclick="closeDetail()">← ${isKo ? '닫기' : 'Close'}</button>
+          <h2 style="font-size:17px;font-weight:900;color:#1D2088;margin:0;">🌐 ${L('홈페이지 · 사무국', 'Website & Secretariat', '公式サイト・事務局', '官网与秘书处')}</h2>
+          <button class="sheet-home-btn" onclick="closeDetail()">← ${L('닫기', 'Close', '閉じる', '关闭')}</button>
         </div>
 
         <div class="hall-box" style="margin-top:0;">
           <div class="hall-title"><span>APNM 2027 Official Secretariat</span></div>
           <div class="hall-desc" style="line-height:1.65;">
-            <div>• <b>${isKo ? '공식 홈페이지' : 'Website'}</b>: https://apnm.kr</div>
-            <div>• <b>${isKo ? '사무국 이메일' : 'Email'}</b>: info@apnm.kr</div>
+            <div>• <b>${L('공식 홈페이지', 'Website', '公式サイト', '官方网站')}</b>: https://apnm.kr</div>
+            <div>• <b>${L('사무국 이메일', 'Email', '事務局メール', '秘书处邮箱')}</b>: info@apnm.kr</div>
           </div>
           <div class="btn-grid" style="margin-top:12px;">
             <a class="action-btn action-blue" target="_blank" rel="noopener" href="https://apnm.kr">🌐 ${t.openWeb}</a>
@@ -2511,11 +2735,10 @@
 
     function openVenueFloorMap(zone) {
       if (zone) activeVenueZone = zone;
-      const isKo = lang === 'ko';
       document.getElementById('detailContent').innerHTML = `
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
-          <h2 style="font-size:17px;font-weight:900;color:#1D2088;margin:0;">🗺 ${isKo ? '행사장 배치도 (1층)' : '1F Floor Map'}</h2>
-          <button class="sheet-home-btn" onclick="closeDetail()">← ${isKo ? '홈' : 'Home'}</button>
+          <h2 style="font-size:17px;font-weight:900;color:#1D2088;margin:0;">🗺 ${L('행사장 배치도 (1층)', '1F Floor Map', '会場マップ (1F)', '会场平面图 (1F)')}</h2>
+          <button class="sheet-home-btn" onclick="closeDetail()">← ${T[lang].navHome}</button>
         </div>
         <div id="venueFloorMapBox">${buildVenueFloorMapHTML()}</div>
       `;
@@ -2712,14 +2935,13 @@
     }
 
     function openWeatherSheet() {
-      const isKo = lang === 'ko';
       document.getElementById('detailContent').innerHTML = `
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
-          <h2 style="font-size:17px;font-weight:900;color:#1D2088;margin:0;">🌤 ${isKo ? '지역 날씨 (인천)' : 'Local Weather'}</h2>
-          <button class="sheet-home-btn" onclick="closeDetail()">← ${isKo ? '홈' : 'Home'}</button>
+          <h2 style="font-size:17px;font-weight:900;color:#1D2088;margin:0;">🌤 ${L('지역 날씨 (인천)', 'Local Weather', '現地の天気 (仁川)', '当地天气 (仁川)')}</h2>
+          <button class="sheet-home-btn" onclick="closeDetail()">← ${T[lang].navHome}</button>
         </div>
         <div id="weatherSheetBody" style="padding:18px 0;text-align:center;color:#64748B;font-size:13px;font-weight:700;">
-          ${isKo ? '인천 영종도 실시간 날씨를 불러오는 중...' : 'Loading live Incheon weather...'}
+          ${L('인천 영종도 실시간 날씨를 불러오는 중...', 'Loading live Incheon weather...', '仁川の天気情報を読み込み中...', '正在加载仁川实时天气...')}
         </div>
       `;
       document.getElementById('detailBackdrop').classList.add('open');
@@ -2753,11 +2975,10 @@
     }
 
     function openLiveSheet() {
-      const isKo = lang === 'ko';
       document.getElementById('detailContent').innerHTML = `
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
-          <h2 style="font-size:17px;font-weight:900;color:#1D2088;margin:0;">📍 ${isKo ? '방별 실시간 현황' : 'Live Status'}</h2>
-          <button class="sheet-home-btn" onclick="closeDetail()">← ${isKo ? '홈' : 'Home'}</button>
+          <h2 style="font-size:17px;font-weight:900;color:#1D2088;margin:0;">📍 ${L('방별 실시간 현황', 'Live Status', '会場別リアルタイム', '会场实时动态')}</h2>
+          <button class="sheet-home-btn" onclick="closeDetail()">← ${T[lang].navHome}</button>
         </div>
         ${renderLiveWidget()}
       `;
@@ -2792,7 +3013,7 @@
                         <line x1="3" y1="10" x2="21" y2="10"></line>
                       </svg>
                     </span>
-                    <span class="ipbm-tile-head"><span class="ipbm-tile-kicker">${isKo ? '프로그램' : 'Program'}</span></span>
+                    <span class="ipbm-tile-head"><span class="ipbm-tile-kicker">${L('프로그램', 'Program', 'プログラム', '学术日程')}</span></span>
                   </button>
 
                   <button class="ipbm-tile t-my" onclick="switchTab('my')">
@@ -2801,7 +3022,7 @@
                         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
                       </svg>
                     </span>
-                    <span class="ipbm-tile-head"><span class="ipbm-tile-kicker">${isKo ? '내 스케줄' : 'My Plan'}</span></span>
+                    <span class="ipbm-tile-head"><span class="ipbm-tile-kicker">${L('내 스케줄', 'My Plan', 'マイ予定', '我的日程')}</span></span>
                     ${savedIds.size > 0 ? `<span class="ipbm-tile-badge">${savedIds.size}</span>` : ''}
                   </button>
 
@@ -2812,7 +3033,7 @@
                         <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"></path>
                       </svg>
                     </span>
-                    <span class="ipbm-tile-head"><span class="ipbm-tile-kicker">${isKo ? '실시간 현황' : 'Live Rooms'}</span></span>
+                    <span class="ipbm-tile-head"><span class="ipbm-tile-kicker">${L('실시간 현황', 'Live Rooms', '進行状況', '实时动态')}</span></span>
                   </button>
 
                   <button class="ipbm-tile t-map" onclick="openVenueFloorMap('GRAND')">
@@ -2823,7 +3044,7 @@
                         <line x1="16" y1="6" x2="16" y2="22"></line>
                       </svg>
                     </span>
-                    <span class="ipbm-tile-head"><span class="ipbm-tile-kicker">${isKo ? '행사장 배치도' : 'Floor Map'}</span></span>
+                    <span class="ipbm-tile-head"><span class="ipbm-tile-kicker">${L('행사장 배치도', 'Floor Map', '会場マップ', '会场平面图')}</span></span>
                   </button>
 
                   <button class="ipbm-tile t-weather" onclick="openWeatherSheet()">
@@ -2832,7 +3053,7 @@
                         <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
                       </svg>
                     </span>
-                    <span class="ipbm-tile-head"><span class="ipbm-tile-kicker">${isKo ? '지역 날씨' : 'Weather'}</span></span>
+                    <span class="ipbm-tile-head"><span class="ipbm-tile-kicker">${L('지역 날씨', 'Weather', '現地天気', '当地天气')}</span></span>
                   </button>
 
                   <button class="ipbm-tile t-info" onclick="switchTab('venue')">
@@ -2843,7 +3064,7 @@
                         <line x1="12" y1="8" x2="12.01" y2="8"></line>
                       </svg>
                     </span>
-                    <span class="ipbm-tile-head"><span class="ipbm-tile-kicker">${isKo ? '정보' : 'Info'}</span></span>
+                    <span class="ipbm-tile-head"><span class="ipbm-tile-kicker">${L('정보', 'Info', '会場案内', '会议信息')}</span></span>
                   </button>
                 </div>
               </div>
@@ -2969,24 +3190,24 @@
       main.innerHTML = `
         <button class="floor-map-cta" style="background:linear-gradient(135deg,#5B2E8A 0%,#7E44B8 100%);" onclick="openVenueFloorMap('GRAND')">
           <div>
-            <div class="floor-map-cta-title">🗺 ${isKo ? '행사장 배치도' : 'Venue Floor Map'}</div>
-            <div class="floor-map-cta-sub">${isKo ? 'Grand Ballroom B+C · Emerald A+B · 등록/포스터 (1층)' : 'Grand Ballroom B+C · Emerald A+B · Foyer (1F)'}</div>
+            <div class="floor-map-cta-title">🗺 ${L('행사장 배치도', 'Venue Floor Map', '会場マップ', '会场平面图')}</div>
+            <div class="floor-map-cta-sub">${L('Grand Ballroom B+C · Emerald A+B · 등록/포스터 (1층)', 'Grand Ballroom B+C · Emerald A+B · Foyer (1F)', 'Grand Ballroom B+C · Emerald A+B · ロビー (1F)', 'Grand Ballroom B+C · Emerald A+B · 注册大厅 (1F)')}</div>
           </div>
           <span class="floor-map-cta-arrow">›</span>
         </button>
 
         <button class="floor-map-cta" style="background:linear-gradient(135deg,#0A6F5A 0%,#14947A 100%);" onclick="openDirectionsSheet()">
           <div>
-            <div class="floor-map-cta-title">🚌 ${isKo ? '오시는 길' : 'Directions & Shuttle'}</div>
-            <div class="floor-map-cta-sub">${isKo ? '인천공항 셔틀버스 · 호텔 셔틀버스 · 지도' : 'Airport Shuttle · Hotel Shuttle · Maps'}</div>
+            <div class="floor-map-cta-title">🚌 ${L('오시는 길', 'Directions & Shuttle', 'アクセス・シャトル', '交通与班车')}</div>
+            <div class="floor-map-cta-sub">${L('인천공항 셔틀버스 · 호텔 셔틀버스 · 지도', 'Airport Shuttle · Hotel Shuttle · Maps', '仁川空港シャトル · ホテルシャトル · 地図', '仁川机场班车 · 酒店班车 · 地图')}</div>
           </div>
           <span class="floor-map-cta-arrow">›</span>
         </button>
 
         <button class="floor-map-cta" style="background:linear-gradient(135deg,#374151 0%,#526071 100%);" onclick="openSecretariatSheet()">
           <div>
-            <div class="floor-map-cta-title">🌐 ${isKo ? '홈페이지 · 사무국' : 'Website & Secretariat'}</div>
-            <div class="floor-map-cta-sub">${isKo ? 'apnm.kr 공식 홈페이지 · 사무국 문의' : 'apnm.kr Official Site · Secretariat Email'}</div>
+            <div class="floor-map-cta-title">🌐 ${L('홈페이지 · 사무국', 'Website & Secretariat', '公式サイト・事務局', '官网与秘书处')}</div>
+            <div class="floor-map-cta-sub">${L('apnm.kr 공식 홈페이지 · 사무국 문의', 'apnm.kr Official Site · Secretariat Email', 'apnm.kr 公式サイト · 事務局お問い合わせ', 'apnm.kr 官方网站 · 秘书处邮箱')}</div>
           </div>
           <span class="floor-map-cta-arrow">›</span>
         </button>
@@ -3001,7 +3222,8 @@
       if (shellEl) shellEl.classList.toggle('is-home', isHomeTab);
       document.documentElement.classList.toggle('home-locked', isHomeTab);
       document.body.classList.toggle('home-locked', isHomeTab);
-      document.getElementById('langToggleBtn').textContent = lang === 'ko' ? 'EN' : '한국어';
+      const langSel = document.getElementById('langSelect');
+      if (langSel) langSel.value = lang;
       const savedBadgeEl = document.getElementById('savedCountBadge');
       if (savedBadgeEl) savedBadgeEl.textContent = savedIds.size;
 
