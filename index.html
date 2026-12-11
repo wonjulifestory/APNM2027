@@ -849,7 +849,7 @@
     }
     .floor-map-stage {
       position: relative;
-      margin: 0 -18px;
+      margin: 0 -14px;
       background: #F8FAFC;
       border-top: 1.5px solid #DCE4EE;
       border-bottom: 1.5px solid #DCE4EE;
@@ -1531,7 +1531,8 @@
       if (lang === 'zh') return zh || en;
       return en;
     }
-    let currentTab = 'home'; // Start on Home screen with Program / My Schedule / Info icons
+    let currentTab = 'home'; // Start on Home screen
+    let backTargetTab = 'home';
     let selectedDay = 2;
     let mySelectedDay = 2;
     let roomFilter = 'ALL';
@@ -2490,7 +2491,9 @@
       updateInstallBanner();
     }
 
-    function switchTab(tab) {
+    function switchTab(tab, fromTab) {
+      closeDetail();
+      backTargetTab = fromTab || 'home';
       currentTab = tab;
       document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('active'));
       const navBtn = document.getElementById('nav-' + tab);
@@ -2756,27 +2759,28 @@
     }
 
     function openDirectionsSheet() {
-      document.getElementById('detailContent').innerHTML = `
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
-          <h2 style="font-size:17px;font-weight:900;color:#1D2088;margin:0;">🚌 ${L('오시는 길', 'Directions & Shuttle', 'アクセス・シャトル', '交通与班车')}</h2>
-          <button class="sheet-home-btn" onclick="closeDetail()">← ${L('닫기', 'Close', '閉じる', '关闭')}</button>
-        </div>
-        <div id="directionsSheetBox">${buildDirectionsHTML()}</div>
-      `;
-      document.getElementById('detailBackdrop').classList.add('open');
+      switchTab('directions', 'venue');
     }
 
     function openGeneralInfoSheet() {
-      document.getElementById('detailContent').innerHTML = `
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
-          <h2 style="font-size:17px;font-weight:900;color:#1D2088;margin:0;">ℹ️ ${L('일반 안내 (한국 방문)', 'General Information', '一般案内 (韓国情報)', '实用信息 (韩国指南)')}</h2>
-          <button class="sheet-home-btn" onclick="closeDetail()">← ${L('닫기', 'Close', '閉じる', '关闭')}</button>
-        </div>
+      switchTab('general', 'venue');
+    }
 
+    function openSecretariatSheet() {
+      switchTab('secretariat', 'venue');
+    }
+
+    function openVenueFloorMap(zone, fromTab) {
+      if (zone) activeVenueZone = zone;
+      switchTab('map', fromTab || (currentTab === 'venue' ? 'venue' : 'home'));
+    }
+
+    function buildGeneralInfoPageHTML() {
+      return `
         <div class="hall-box" style="margin-top:0;">
           <div class="hall-title"><span>🕒 ${L('표준시 · 영업시간', 'Time Zone & Business Hours', '標準時・営業時間', '时区与营业时间')}</span></div>
           <div class="hall-desc" style="line-height:1.65;">
-            <div>• <b>${L('한국 표준시', 'Korea Time')}</b>: GMT+9 (${L('서머타임 없음', 'No Daylight Saving Time', 'サマータイムなし', '无夏令时')})</div>
+            <div>• <b>${L('한국 표준시', 'Korea Time', '韓国標準時', '韩国标准时间')}</b>: GMT+9 (${L('서머타임 없음', 'No Daylight Saving Time', 'サマータイムなし', '无夏令时')})</div>
             <div>• <b>${L('은행 / 관공서', 'Banks / Gov', '銀行・官公庁', '银行 / 政府')}</b>: ${L('평일 09:00~16:00 (관공서 ~18:00)', 'Weekdays 09:00–16:00 (Gov until 18:00)', '平日 09:00〜16:00 (官公庁〜18:00)', '工作日 09:00–16:00 (政府至18:00)')}</div>
             <div>• <b>${L('상점·쇼핑', 'Stores', '店舗', '商场门店')}</b>: ${L('매일 10:30~20:00 (일요일 포함)', 'Daily 10:30–20:00 (incl. Sundays)', '毎日 10:30〜20:00 (日曜含む)', '每日 10:30–20:00 (含周日)')}</div>
           </div>
@@ -2807,17 +2811,11 @@
           </div>
         </div>
       `;
-      document.getElementById('detailBackdrop').classList.add('open');
     }
 
-    function openSecretariatSheet() {
+    function buildSecretariatPageHTML() {
       const t = T[lang];
-      document.getElementById('detailContent').innerHTML = `
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
-          <h2 style="font-size:17px;font-weight:900;color:#1D2088;margin:0;">🌐 ${L('홈페이지 · 사무국', 'Website & Secretariat', '公式サイト・事務局', '官网与秘书处')}</h2>
-          <button class="sheet-home-btn" onclick="closeDetail()">← ${L('닫기', 'Close', '閉じる', '关闭')}</button>
-        </div>
-
+      return `
         <div class="hall-box" style="margin-top:0;">
           <div class="hall-title"><span>APNM 2027 Secretariat [People-X, Inc.]</span></div>
           <div class="hall-desc" style="line-height:1.65;">
@@ -2825,7 +2823,7 @@
             <div>Tel: <a href="tel:+8225665058" style="color:var(--apnm-blue);text-decoration:none;font-weight:700;">+82-2-566-5058</a>, 6067 · Fax: +82-2-566-6087</div>
             <div>E-mail: <a href="mailto:info@apnm.kr" style="color:var(--apnm-blue);text-decoration:none;font-weight:700;">info@apnm.kr</a></div>
           </div>
-          <div class="btn-grid" style="margin-top:10px;">
+          <div class="btn-grid" style="margin-top:12px;">
             <a class="action-btn action-blue" target="_blank" rel="noopener" href="https://apnm.kr">🌐 ${t.openWeb}</a>
             <a class="action-btn action-soft" href="mailto:info@apnm.kr">✉ info@apnm.kr</a>
           </div>
@@ -2841,23 +2839,10 @@
           </div>
         </div>
 
-        <div style="margin-top:10px;text-align:center;font-size:11px;color:#64748B;">
+        <div style="margin-top:14px;text-align:center;font-size:11.5px;color:#64748B;">
           Copyrights The Korean Society of Neurogastroenterology and Motility, All right reserved
         </div>
       `;
-      document.getElementById('detailBackdrop').classList.add('open');
-    }
-
-    function openVenueFloorMap(zone) {
-      if (zone) activeVenueZone = zone;
-      document.getElementById('detailContent').innerHTML = `
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
-          <h2 style="font-size:17px;font-weight:900;color:#1D2088;margin:0;">🗺 ${L('행사장 배치도 (1층)', '1F Floor Map', '会場マップ (1F)', '会场平面图 (1F)')}</h2>
-          <button class="sheet-home-btn" onclick="closeDetail()">← ${T[lang].navHome}</button>
-        </div>
-        <div id="venueFloorMapBox">${buildVenueFloorMapHTML()}</div>
-      `;
-      document.getElementById('detailBackdrop').classList.add('open');
     }
 
     function buildVenueFloorMapHTML() {
@@ -3059,55 +3044,43 @@
       `;
     }
 
-    function openWeatherSheet() {
-      document.getElementById('detailContent').innerHTML = `
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
-          <h2 style="font-size:17px;font-weight:900;color:#1D2088;margin:0;">🌤 ${L('지역 날씨 (인천)', 'Local Weather', '現地の天気 (仁川)', '当地天气 (仁川)')}</h2>
-          <button class="sheet-home-btn" onclick="closeDetail()">← ${T[lang].navHome}</button>
-        </div>
-        <div id="weatherSheetBody" style="padding:18px 0;text-align:center;color:#64748B;font-size:13px;font-weight:700;">
-          ${L('인천 영종도 실시간 날씨를 불러오는 중...', 'Loading live Incheon weather...', '仁川の天気情報を読み込み中...', '正在加载仁川实时天气...')}
-        </div>
-      `;
-      document.getElementById('detailBackdrop').classList.add('open');
-
+    function loadWeatherIntoPage() {
       const now = Date.now();
       if (weatherCache && (now - weatherCache.ts) < 600000) {
         const el = document.getElementById('weatherSheetBody');
-        if (el) el.outerHTML = `<div id="weatherSheetBody">${renderWeatherBody(weatherCache.data)}</div>`;
+        if (el) el.innerHTML = renderWeatherBody(weatherCache.data);
         return;
       }
-
       fetch('https://api.open-meteo.com/v1/forecast?latitude=37.4368&longitude=126.4557&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FSeoul&forecast_days=4')
         .then((r) => r.json())
         .then((data) => {
           weatherCache = { ts: Date.now(), data };
           const el = document.getElementById('weatherSheetBody');
-          if (el) el.outerHTML = `<div id="weatherSheetBody">${renderWeatherBody(data)}</div>`;
+          if (el) el.innerHTML = renderWeatherBody(data);
         })
         .catch(() => {
           const el = document.getElementById('weatherSheetBody');
           if (el) {
             el.innerHTML = `
               <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:14px;color:#334155;font-size:13px;line-height:1.6;">
-                ${isKo
-                  ? '실시간 날씨를 불러올 수 없습니다.<br/>4월 초 인천 영종도 평균 기온은 <b>7°C ~ 15°C</b>이며 바닷바람이 불 수 있습니다.'
-                  : 'Unable to load live weather.<br/>Early April in Incheon averages <b>7°C – 15°C</b> with coastal breeze.'}
+                ${L(
+                  '실시간 날씨를 불러올 수 없습니다.<br/>4월 초 인천 영종도 평균 기온은 <b>7°C ~ 15°C</b>이며 바닷바람이 불 수 있습니다.',
+                  'Unable to load live weather.<br/>Early April in Incheon averages <b>7°C – 15°C</b> with coastal breeze.',
+                  '天気情報を取得できませんでした。<br/>4月初旬の仁川の平均気温は <b>7°C〜15°C</b> です。',
+                  '无法加载实时天气。<br/>4月初仁川平均气温约为 <b>7°C – 15°C</b>，海边略有微风。'
+                )}
               </div>
             `;
           }
         });
     }
 
+    function openWeatherSheet() {
+      switchTab('weather', 'home');
+    }
+
     function openLiveSheet() {
-      document.getElementById('detailContent').innerHTML = `
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
-          <h2 style="font-size:17px;font-weight:900;color:#1D2088;margin:0;">📍 ${L('방별 실시간 현황', 'Live Status', '会場別リアルタイム', '会场实时动态')}</h2>
-          <button class="sheet-home-btn" onclick="closeDetail()">← ${T[lang].navHome}</button>
-        </div>
-        ${renderLiveWidget()}
-      `;
-      document.getElementById('detailBackdrop').classList.add('open');
+      switchTab('live', 'home');
     }
 
     function renderBodyOnly() {
@@ -3311,9 +3284,44 @@
         return;
       }
 
-      // INFO / VENUE TAB — Large Clean 4-Button Hub (Secretariat/KSNM info inside Website & Secretariat sheet)
+      if (currentTab === 'live') {
+        main.innerHTML = `${renderLiveWidget()}`;
+        return;
+      }
+
+      if (currentTab === 'map') {
+        main.innerHTML = `<div id="venueFloorMapBox">${buildVenueFloorMapHTML()}</div>`;
+        return;
+      }
+
+      if (currentTab === 'weather') {
+        main.innerHTML = `
+          <div id="weatherSheetBody" style="padding:24px 0;text-align:center;color:#64748B;font-size:13.5px;font-weight:700;">
+            ${L('인천 영종도 실시간 날씨를 불러오는 중...', 'Loading live Incheon weather...', '仁川の天気情報を読み込み中...', '正在加载仁川实时天气...')}
+          </div>
+        `;
+        loadWeatherIntoPage();
+        return;
+      }
+
+      if (currentTab === 'directions') {
+        main.innerHTML = `<div id="directionsSheetBox">${buildDirectionsHTML()}</div>`;
+        return;
+      }
+
+      if (currentTab === 'general') {
+        main.innerHTML = `${buildGeneralInfoPageHTML()}`;
+        return;
+      }
+
+      if (currentTab === 'secretariat') {
+        main.innerHTML = `${buildSecretariatPageHTML()}`;
+        return;
+      }
+
+      // INFO / VENUE TAB — Large Clean 4-Button Hub
       main.innerHTML = `
-        <button class="floor-map-cta" onclick="openVenueFloorMap('GRAND')">
+        <button class="floor-map-cta" onclick="openVenueFloorMap('GRAND', 'venue')">
           <div class="floor-map-cta-title">${L('행사장 배치도', 'Venue Floor Map', '会場マップ', '会场平面图')}</div>
           <span class="floor-map-cta-arrow">›</span>
         </button>
@@ -3415,10 +3423,20 @@
         filterEl.innerHTML = '';
       } else {
         subHeader.classList.remove('hidden');
+        const pageMeta = {
+          venue:       { title: t.venueTitle, back: 'home', backLabel: t.navHome },
+          live:        { title: L('실시간 현황', 'Live Rooms', '進行状況', '实时动态'), back: 'home', backLabel: t.navHome },
+          map:         { title: L('행사장 배치도', 'Venue Floor Map', '会場マップ', '会场平面图'), back: backTargetTab, backLabel: backTargetTab === 'venue' ? t.navInfo : t.navHome },
+          weather:     { title: L('지역 날씨', 'Local Weather', '現地天気', '当地天气'), back: 'home', backLabel: t.navHome },
+          directions:  { title: L('오시는 길', 'Directions & Shuttle', 'アクセス・シャトル', '交通与班车'), back: 'venue', backLabel: t.navInfo },
+          general:     { title: L('일반 안내', 'General Information', '一般案内', '实用信息'), back: 'venue', backLabel: t.navInfo },
+          secretariat: { title: L('홈페이지 · 사무국', 'Website & Secretariat', '公式サイト・事務局', '官网与秘书处'), back: 'venue', backLabel: t.navInfo }
+        };
+        const meta = pageMeta[currentTab] || pageMeta.venue;
         subHeader.innerHTML = `
           <div class="sub-bar-row">
-            <div class="page-title">${t.venueTitle}</div>
-            <button class="sub-home-btn" onclick="switchTab('home')">← ${t.navHome}</button>
+            <div class="page-title">${meta.title}</div>
+            <button class="sub-home-btn" onclick="switchTab('${meta.back}')">← ${meta.backLabel}</button>
           </div>
         `;
         dayTabsEl.innerHTML = '';
