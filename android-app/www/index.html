@@ -2780,16 +2780,17 @@
         },
         {
           id: 'FOYER',
-          chip: isKo ? '등록·포스터 (Foyer)' : 'Registration & Foyer',
-          caption: isKo
-            ? '📍 <b>Convention Foyer (1층 중앙 로비)</b> — 등록 데스크, 포스터 전시, 전시 부스, 휴게 공간 및 화장실·엘리베이터 위치.'
-            : '📍 <b>Convention Foyer (1F Main Lobby)</b> — Registration Desk, Poster & Exhibition Booths, Lounge, Restrooms, and Elevators.'
+          chip: L('등록·포스터 (Foyer)', 'Registration & Foyer', '受付・ポスター', '注册·壁报大厅')
+        },
+        {
+          id: 'RESORT',
+          chip: L('리조트 전체 (공식)', 'Resort Map (Official)', 'リゾート全体図', '度假村全景图')
         }
       ];
-      const activeInfo = zones.find((x) => x.id === z) || zones[0];
       const gActive = z === 'GRAND';
       const eActive = z === 'EMERALD';
       const fActive = z === 'FOYER';
+      const rActive = z === 'RESORT';
 
       return `
         <div class="floor-chip-grid">
@@ -2797,6 +2798,15 @@
             <button class="floor-room-btn ${item.id === z ? 'active' : ''}" onclick="setVenueZone('${item.id}')">${item.chip}</button>
           `).join('')}
         </div>
+        ${rActive ? `
+          <div class="floor-map-stage" style="padding:8px;">
+            <img src="./assets/paradise_city_map.jpg" alt="Paradise City Official Map" style="width:100%;height:auto;display:block;border-radius:10px;" />
+          </div>
+          <div class="btn-grid" style="margin-top:10px;">
+            <a class="action-btn action-blue" target="_blank" rel="noopener" href="https://www.p-city.com/?language=EN">🏨 ${L('파라다이스시티 공식 홈페이지', 'Paradise City Website', 'パラダイスシティ公式', '百乐达斯城官网')}</a>
+            <a class="action-btn action-soft" href="tel:+8218338855">📞 +82-1833-8855</a>
+          </div>
+        ` : `
         <div class="floor-map-stage">
           <svg class="floor-map-svg" viewBox="0 0 420 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${isKo ? '파라다이스시티 컨벤션 1층 행사장 배치도' : 'Paradise City Convention 1F Floor Map'}">
             <defs>
@@ -2882,7 +2892,7 @@
             <rect x="274" y="410" width="136" height="38" rx="8" fill="#E2E8F0"/>
             <text x="342" y="434" text-anchor="middle" fill="#1E293B" font-size="12.5" font-weight="800">${isKo ? '🚻 화장실·보관' : '🚻 Restrooms'}</text>
           </svg>
-        </div>
+        </div>`}
       `;
     }
 
