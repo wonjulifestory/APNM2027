@@ -292,19 +292,46 @@
       padding: 14px 14px calc(24px + env(safe-area-inset-bottom));
     }
     .sub-home-btn {
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      background: rgba(255, 255, 255, 0.16);
-      color: #FFFFFF;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 5px 11px;
+      border: none;
+      background: #FFFFFF;
+      color: var(--apnm-indigo);
+      font-size: 15px;
+      font-weight: 900;
+      padding: 9px 16px;
+      min-height: 40px;
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+      transition: transform 0.12s ease, opacity 0.12s ease;
     }
     .sub-home-btn:active {
-      background: rgba(255, 255, 255, 0.3);
+      transform: scale(0.96);
+      opacity: 0.92;
+    }
+    .sheet-home-btn {
+      border: none;
+      background: var(--apnm-indigo);
+      color: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 800;
+      padding: 8px 15px;
+      min-height: 38px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .sheet-home-btn:active {
+      opacity: 0.88;
+      transform: scale(0.96);
     }
 
     /* HOME SCREEN — Minimal & Clean (No Hotel Photo, Fits One Screen) */
@@ -2412,9 +2439,9 @@
       if (zone) activeVenueZone = zone;
       const isKo = lang === 'ko';
       document.getElementById('detailContent').innerHTML = `
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
-          <h2 style="font-size:16.5px;font-weight:900;color:#1D2088;margin:0;">🗺 ${isKo ? '행사장 배치도 (컨벤션 1층)' : 'Convention 1F Floor Map'}</h2>
-          <button onclick="closeDetail()" style="border:none;background:#F1F5F9;color:#475569;border-radius:999px;width:30px;height:30px;font-weight:800;cursor:pointer;font-size:15px;">✕</button>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+          <h2 style="font-size:17px;font-weight:900;color:#1D2088;margin:0;">🗺 ${isKo ? '행사장 배치도 (1층)' : '1F Floor Map'}</h2>
+          <button class="sheet-home-btn" onclick="closeDetail()">← ${isKo ? '홈' : 'Home'}</button>
         </div>
         <div id="venueFloorMapBox">${buildVenueFloorMapHTML()}</div>
       `;
@@ -2614,8 +2641,8 @@
       const isKo = lang === 'ko';
       document.getElementById('detailContent').innerHTML = `
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
-          <h2 style="font-size:16.5px;font-weight:900;color:#1D2088;margin:0;">🌤 ${isKo ? '지역 날씨 (인천 영종도)' : 'Local Weather (Incheon)'}</h2>
-          <button onclick="closeDetail()" style="border:none;background:#F1F5F9;color:#475569;border-radius:999px;width:30px;height:30px;font-weight:800;cursor:pointer;font-size:15px;">✕</button>
+          <h2 style="font-size:17px;font-weight:900;color:#1D2088;margin:0;">🌤 ${isKo ? '지역 날씨 (인천)' : 'Local Weather'}</h2>
+          <button class="sheet-home-btn" onclick="closeDetail()">← ${isKo ? '홈' : 'Home'}</button>
         </div>
         <div id="weatherSheetBody" style="padding:18px 0;text-align:center;color:#64748B;font-size:13px;font-weight:700;">
           ${isKo ? '인천 영종도 실시간 날씨를 불러오는 중...' : 'Loading live Incheon weather...'}
@@ -2655,8 +2682,8 @@
       const isKo = lang === 'ko';
       document.getElementById('detailContent').innerHTML = `
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
-          <h2 style="font-size:16px;font-weight:800;color:#1D2088;margin:0;">📍 ${isKo ? '방별 실시간 현황' : 'Live Status by Room'}</h2>
-          <button onclick="closeDetail()" style="border:none;background:#F1F5F9;color:#475569;border-radius:999px;width:28px;height:28px;font-weight:700;cursor:pointer;">✕</button>
+          <h2 style="font-size:17px;font-weight:900;color:#1D2088;margin:0;">📍 ${isKo ? '방별 실시간 현황' : 'Live Status'}</h2>
+          <button class="sheet-home-btn" onclick="closeDetail()">← ${isKo ? '홈' : 'Home'}</button>
         </div>
         ${renderLiveWidget()}
       `;
