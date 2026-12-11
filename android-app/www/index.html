@@ -742,9 +742,53 @@
       color: #FFFFFF;
       box-shadow: 0 3px 10px rgba(225, 29, 72, 0.25);
     }
+    .floor-map-cta {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 15px 18px;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #1D2088 0%, #008CD6 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(29, 32, 136, 0.22);
+      text-align: left;
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+    .floor-map-cta:active {
+      transform: scale(0.985);
+      filter: brightness(1.06);
+    }
+    .floor-map-cta-title {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .floor-map-cta-sub {
+      font-size: 12px;
+      opacity: 0.9;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+    .floor-map-cta-arrow {
+      font-size: 20px;
+      font-weight: 900;
+      background: rgba(255, 255, 255, 0.18);
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
     .floor-map-stage {
       position: relative;
-      margin: 0 -16px;
+      margin: 0 -18px;
       background: #F8FAFC;
       border-top: 1.5px solid #DCE4EE;
       border-bottom: 1.5px solid #DCE4EE;
@@ -2365,6 +2409,19 @@
       if (box) box.innerHTML = buildVenueFloorMapHTML();
     }
 
+    function openVenueFloorMap(zone) {
+      if (zone) activeVenueZone = zone;
+      const isKo = lang === 'ko';
+      document.getElementById('detailContent').innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+          <h2 style="font-size:16.5px;font-weight:900;color:#1D2088;margin:0;">🗺 ${isKo ? '행사장 배치도 (컨벤션 1층)' : 'Convention 1F Floor Map'}</h2>
+          <button onclick="closeDetail()" style="border:none;background:#F1F5F9;color:#475569;border-radius:999px;width:30px;height:30px;font-weight:800;cursor:pointer;font-size:15px;">✕</button>
+        </div>
+        <div id="venueFloorMapBox">${buildVenueFloorMapHTML()}</div>
+      `;
+      document.getElementById('detailBackdrop').classList.add('open');
+    }
+
     function buildVenueFloorMapHTML() {
       const isKo = lang === 'ko';
       const z = activeVenueZone;
@@ -2700,6 +2757,14 @@
 
       // INFO / VENUE TAB
       main.innerHTML = `
+        <button class="floor-map-cta" onclick="openVenueFloorMap('GRAND')">
+          <div>
+            <div class="floor-map-cta-title">🗺 ${isKo ? '행사장 배치도 보기' : 'View Venue Floor Map'}</div>
+            <div class="floor-map-cta-sub">${isKo ? 'Grand Ballroom B+C · Emerald A+B · 등록/포스터 (1층)' : 'Grand Ballroom B+C · Emerald A+B · Foyer (1F)'}</div>
+          </div>
+          <span class="floor-map-cta-arrow">›</span>
+        </button>
+
         <section class="venue-card">
           <img src="./assets/venue_banner.png" alt="Paradise City Incheon" class="venue-hero-img" loading="lazy" decoding="async" />
           <div class="venue-body">
@@ -2720,25 +2785,15 @@
 
         <section class="venue-card">
           <div class="venue-body">
-            <div class="section-heading">
-              <span>🗺 ${isKo ? '행사장 배치도 (1층)' : 'Convention 1F Floor Map'}</span>
-              <span class="ai-badge">1F</span>
-            </div>
-            <div id="venueFloorMapBox">${buildVenueFloorMapHTML()}</div>
-          </div>
-        </section>
-
-        <section class="venue-card">
-          <div class="venue-body">
             <div class="section-heading"><span>🏛 ${t.hallsTitle}</span></div>
-            <div class="hall-box">
+            <div class="hall-box" style="cursor:pointer;" onclick="openVenueFloorMap('GRAND')">
               <div class="hall-title">
                 <span>Grand Ballroom B+C (1F)</span>
                 <span class="ai-badge">${t.aiBadge}</span>
               </div>
               <div class="hall-desc">${t.grandDesc}</div>
             </div>
-            <div class="hall-box">
+            <div class="hall-box" style="cursor:pointer;" onclick="openVenueFloorMap('EMERALD')">
               <div class="hall-title"><span>Emerald A+B (1F)</span></div>
               <div class="hall-desc">${t.emeraldDesc}</div>
             </div>
