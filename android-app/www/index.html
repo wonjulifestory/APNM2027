@@ -799,10 +799,11 @@
     }
     .floor-map-cta {
       width: 100%;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 6px;
-      padding: 15px 18px;
-      margin-bottom: 10px;
+      border: none;
+      border-radius: 14px;
+      min-height: 68px;
+      padding: 18px 22px;
+      margin-bottom: 12px;
       background: #008CD6;
       color: #FFFFFF;
       display: flex;
@@ -811,9 +812,11 @@
       gap: 12px;
       cursor: pointer;
       text-align: left;
-      transition: background 0.12s ease, color 0.12s ease;
+      box-shadow: 0 4px 12px rgba(0, 140, 214, 0.22);
+      transition: transform 0.12s ease, background 0.12s ease, color 0.12s ease;
     }
     .floor-map-cta:active {
+      transform: scale(0.985);
       background: #0077B8;
       color: #FFF200;
     }
@@ -821,8 +824,8 @@
       color: #FFF200;
     }
     .floor-map-cta-title {
-      font-size: 16px;
-      font-weight: 700;
+      font-size: 19px;
+      font-weight: 800;
       letter-spacing: -0.02em;
       color: #FFFFFF;
     }
@@ -3308,58 +3311,27 @@
         return;
       }
 
-      // INFO / VENUE TAB — Official apnm.kr Flat #008CD6 Button Hub
+      // INFO / VENUE TAB — Large Clean 4-Button Hub (Secretariat/KSNM info inside Website & Secretariat sheet)
       main.innerHTML = `
         <button class="floor-map-cta" onclick="openVenueFloorMap('GRAND')">
-          <div>
-            <div class="floor-map-cta-title">${L('행사장 배치도', 'Venue Floor Map', '会場マップ', '会场平面图')}</div>
-            <div class="floor-map-cta-sub">${L('Grand Ballroom B+C · Emerald A+B · 리조트 전체', 'Grand Ballroom B+C · Emerald A+B · Resort Map', 'Grand Ballroom B+C · Emerald A+B · 全体図', 'Grand Ballroom B+C · Emerald A+B · 全景图')}</div>
-          </div>
+          <div class="floor-map-cta-title">${L('행사장 배치도', 'Venue Floor Map', '会場マップ', '会场平面图')}</div>
           <span class="floor-map-cta-arrow">›</span>
         </button>
 
         <button class="floor-map-cta" onclick="openDirectionsSheet()">
-          <div>
-            <div class="floor-map-cta-title">${L('오시는 길', 'Directions & Shuttle', 'アクセス・シャトル', '交通与班车')}</div>
-            <div class="floor-map-cta-sub">${L('인천공항 셔틀버스 · 자가용 · 대중교통', 'Airport Shuttle · Car · Public Transit', '仁川空港シャトル · お車 · 公共交通', '仁川机场班车 · 自驾 · 公共交通')}</div>
-          </div>
+          <div class="floor-map-cta-title">${L('오시는 길', 'Directions & Shuttle', 'アクセス・シャトル', '交通与班车')}</div>
           <span class="floor-map-cta-arrow">›</span>
         </button>
 
         <button class="floor-map-cta" onclick="openGeneralInfoSheet()">
-          <div>
-            <div class="floor-map-cta-title">${L('일반 안내 (한국 방문)', 'General Information', '一般案内 (韓国情報)', '实用信息 (韩国指南)')}</div>
-            <div class="floor-map-cta-sub">${L('시차 · 화폐/면세 · 전압 220V · 긴급전화', 'Time Zone · Currency/VAT · 220V · Emergency', '時差 · 通貨/免税 · 220V · 緊急連絡先', '时区 · 货币/退税 · 220V · 紧急电话')}</div>
-          </div>
+          <div class="floor-map-cta-title">${L('일반 안내', 'General Information', '一般案内', '实用信息')}</div>
           <span class="floor-map-cta-arrow">›</span>
         </button>
 
         <button class="floor-map-cta" onclick="openSecretariatSheet()">
-          <div>
-            <div class="floor-map-cta-title">${L('홈페이지 · 사무국', 'Website & Secretariat', '公式サイト・事務局', '官网与秘书处')}</div>
-            <div class="floor-map-cta-sub">${L('apnm.kr 공식 홈페이지 · 사무국 문의', 'apnm.kr Official Site · Secretariat Email', 'apnm.kr 公式サイト · 事務局お問い合わせ', 'apnm.kr 官方网站 · 秘书处邮箱')}</div>
-          </div>
+          <div class="floor-map-cta-title">${L('홈페이지 · 사무국', 'Website & Secretariat', '公式サイト・事務局', '官网与秘书处')}</div>
           <span class="floor-map-cta-arrow">›</span>
         </button>
-
-        <section class="venue-card" style="margin-top:4px;">
-          <div class="venue-body" style="font-size:12px;line-height:1.65;color:#334155;">
-            <div style="font-weight:800;color:#1D2088;font-size:12.5px;">APNM 2027 Secretariat [People-X, Inc.]</div>
-            <div>1F, Haeoreum B/D 16, Yeoksam-ro 17 gil, Yeoksam-dong, Gangnam-gu, Seoul 06246, Korea</div>
-            <div>Tel: <a href="tel:+8225665058" style="color:var(--apnm-blue);text-decoration:none;font-weight:700;">+82-2-566-5058</a>, 6067 · Fax: +82-2-566-6087 · E-mail: <a href="mailto:info@apnm.kr" style="color:var(--apnm-blue);text-decoration:none;font-weight:700;">info@apnm.kr</a></div>
-
-            <div style="height:1px;background:#E2E8F0;margin:12px 0;"></div>
-
-            <div style="font-weight:800;color:#1D2088;font-size:12.5px;">The Korean Society of Neurogastroenterology and Motility [대한소화기기능성질환·운동학회]</div>
-            <div>서울특별시 강남구 선릉로86길 31, 305호 (대치동, 롯데골드로즈2)</div>
-            <div>Tel: <a href="tel:+8225380634" style="color:var(--apnm-blue);text-decoration:none;font-weight:700;">+82-2-538-0634</a> · Fax: +82-2-538-0672 · E-mail: <a href="mailto:motility@kams.or.kr" style="color:var(--apnm-blue);text-decoration:none;font-weight:700;">motility@kams.or.kr</a></div>
-            <div>대표자: 박무인 · 사업자등록번호: 106-82-11117</div>
-
-            <div style="margin-top:10px;padding-top:8px;border-top:1px dashed #E2E8F0;font-size:11px;color:#64748B;">
-              Copyrights The Korean Society of Neurogastroenterology and Motility, All right reserved
-            </div>
-          </div>
-        </section>
       `;
     }
 
