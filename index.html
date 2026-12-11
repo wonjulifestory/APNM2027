@@ -1537,11 +1537,11 @@
         tileInfoSub: '장소·교통',
         quickDayHeading: '날짜별 프로그램 바로가기',
         programTitle: '학술 프로그램',
-        programSub: 'From Rome V to Practice: New Concepts in DGBI',
+        programSub: '',
         myTitle: '내 스케줄',
-        mySub: '프로그램에서 ★을 누르면 자동으로 정리됩니다',
-        venueTitle: '행사 정보 및 교통 안내',
-        venueSub: '인천 파라다이스시티 · 2027. 4. 1(목) ~ 4. 3(토)',
+        mySub: '',
+        venueTitle: '행사 정보',
+        venueSub: '',
         searchPlaceholder: '연자(강사) 이름, 좌장, 세션·주제 검색 (예: Talley, Fass, 이광재)',
         searchAllDaysHint: '전체 일정(Day 1–3) 검색 결과',
         allRooms: '전체 강의실',
@@ -1637,11 +1637,11 @@
         tileInfoSub: 'Venue & Map',
         quickDayHeading: 'Jump to Program by Day',
         programTitle: 'Scientific Program',
-        programSub: 'From Rome V to Practice: New Concepts in DGBI',
+        programSub: '',
         myTitle: 'My Schedule',
-        mySub: 'Tap ★ on any session to build your personal timeline',
-        venueTitle: 'Venue & Information',
-        venueSub: 'Paradise City, Incheon · April 1–3, 2027',
+        mySub: '',
+        venueTitle: 'Venue & Info',
+        venueSub: '',
         searchPlaceholder: 'Search speaker, chair, session, topic (e.g. Talley, Fass)',
         searchAllDaysHint: 'Search results across all days (Day 1–3)',
         allRooms: 'All Rooms',
@@ -2982,10 +2982,7 @@
         subHeader.classList.remove('hidden');
         subHeader.innerHTML = `
           <div class="sub-bar-row">
-            <div>
-              <div class="page-title">${t.programTitle}</div>
-              <div class="page-subtitle">${t.programSub}</div>
-            </div>
+            <div class="page-title">${t.programTitle}</div>
             <button class="sub-home-btn" onclick="switchTab('home')">← ${t.navHome}</button>
           </div>
           <div class="search-box">
@@ -3007,10 +3004,7 @@
         subHeader.classList.remove('hidden');
         subHeader.innerHTML = `
           <div class="sub-bar-row">
-            <div>
-              <div class="page-title">${t.myTitle}</div>
-              <div class="page-subtitle">${t.mySub}</div>
-            </div>
+            <div class="page-title">${t.myTitle}</div>
             <button class="sub-home-btn" onclick="switchTab('home')">← ${t.navHome}</button>
           </div>
           <div class="summary-grid">
@@ -3031,10 +3025,7 @@
         subHeader.classList.remove('hidden');
         subHeader.innerHTML = `
           <div class="sub-bar-row">
-            <div>
-              <div class="page-title">${t.venueTitle}</div>
-              <div class="page-subtitle">${t.venueSub}</div>
-            </div>
+            <div class="page-title">${t.venueTitle}</div>
             <button class="sub-home-btn" onclick="switchTab('home')">← ${t.navHome}</button>
           </div>
         `;
