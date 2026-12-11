@@ -2762,6 +2762,50 @@
       document.getElementById('detailBackdrop').classList.add('open');
     }
 
+    function openGeneralInfoSheet() {
+      document.getElementById('detailContent').innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+          <h2 style="font-size:17px;font-weight:900;color:#1D2088;margin:0;">ℹ️ ${L('일반 안내 (한국 방문)', 'General Information', '一般案内 (韓国情報)', '实用信息 (韩国指南)')}</h2>
+          <button class="sheet-home-btn" onclick="closeDetail()">← ${L('닫기', 'Close', '閉じる', '关闭')}</button>
+        </div>
+
+        <div class="hall-box" style="margin-top:0;">
+          <div class="hall-title"><span>🕒 ${L('표준시 · 영업시간', 'Time Zone & Business Hours', '標準時・営業時間', '时区与营业时间')}</span></div>
+          <div class="hall-desc" style="line-height:1.65;">
+            <div>• <b>${L('한국 표준시', 'Korea Time')}</b>: GMT+9 (${L('서머타임 없음', 'No Daylight Saving Time', 'サマータイムなし', '无夏令时')})</div>
+            <div>• <b>${L('은행 / 관공서', 'Banks / Gov', '銀行・官公庁', '银行 / 政府')}</b>: ${L('평일 09:00~16:00 (관공서 ~18:00)', 'Weekdays 09:00–16:00 (Gov until 18:00)', '平日 09:00〜16:00 (官公庁〜18:00)', '工作日 09:00–16:00 (政府至18:00)')}</div>
+            <div>• <b>${L('상점·쇼핑', 'Stores', '店舗', '商场门店')}</b>: ${L('매일 10:30~20:00 (일요일 포함)', 'Daily 10:30–20:00 (incl. Sundays)', '毎日 10:30〜20:00 (日曜含む)', '每日 10:30–20:00 (含周日)')}</div>
+          </div>
+        </div>
+
+        <div class="hall-box">
+          <div class="hall-title"><span>💳 ${L('화폐 · 팁 · 면세 환급', 'Currency, Tip & Tax Refund', '通貨・チップ・免税', '货币 · 小费 · 退税')}</span></div>
+          <div class="hall-desc" style="line-height:1.65;">
+            <div>• <b>${L('화폐', 'Currency', '通貨', '货币')}</b>: KRW (₩1,000 / ₩5,000 / ₩10,000 / ₩50,000)</div>
+            <div>• <b>${L('팁 문화', 'Tipping', 'チップ', '小费')}</b>: ${L('호텔·식당 봉사료 포함 (별도 팁 불필요)', 'Service charge included; tipping is not required', 'サービス料込み (チップ不要)', '账单已含服务费，无需额外给小费')}</div>
+            <div>• <b>${L('부가세 환급', 'VAT Refund', '免税還付', '退税')}</b>: ${L('외국인 관광객 5만 원 이상 구매 시 약 10% 환급 (인천공항 출국 시)', '~10% VAT refund on KRW 50,000+ purchases (claim at Incheon Airport)', '5万ウォン以上購入で約10%還付 (仁川空港出国時)', '外国游客消费满5万韩元可享约10%退税 (仁川机场离境办理)')}</div>
+          </div>
+        </div>
+
+        <div class="hall-box">
+          <div class="hall-title"><span>🔌 ${L('전기 · 전압', 'Electricity', '電気・電圧', '电压与插座')}</span></div>
+          <div class="hall-desc" style="line-height:1.65;">
+            <div>• <b>220V AC / 60Hz</b> (${L('유럽형 2핀 C/F 타입 · 호텔 어댑터 대여 가능', 'Type C/F 2-pin plug · Converters available at hotel', 'C/Fタイプ2ピン · ホテルで変換器貸出可', '德标/欧标两孔圆插 · 酒店可借用转换头')})</div>
+          </div>
+        </div>
+
+        <div class="hall-box">
+          <div class="hall-title"><span>🚨 ${L('긴급 전화번호', 'Emergency Phone Numbers', '緊急連絡先', '紧急电话')}</span></div>
+          <div class="hall-desc" style="line-height:1.7;">
+            <div>• <a href="tel:119" style="color:#E11D48;font-weight:800;text-decoration:none;">119</a> — ${L('화재 · 구조 · 구급 (병원 이송)', 'Fire, Rescue & Ambulance', '火災・救急・救助', '火警 · 急救 · 救援')}</div>
+            <div>• <a href="tel:112" style="color:#1D2088;font-weight:800;text-decoration:none;">112</a> — ${L('경찰 신고', 'Police', '警察', '报警')}</div>
+            <div>• <a href="tel:1339" style="color:#008CD6;font-weight:800;text-decoration:none;">1339</a> — ${L('응급의료 상담', 'Medical Emergency Info', '救急医療相談', '紧急医疗咨询')}</div>
+          </div>
+        </div>
+      `;
+      document.getElementById('detailBackdrop').classList.add('open');
+    }
+
     function openSecretariatSheet() {
       const t = T[lang];
       document.getElementById('detailContent').innerHTML = `
@@ -3277,6 +3321,14 @@
           <div>
             <div class="floor-map-cta-title">🚌 ${L('오시는 길', 'Directions & Shuttle', 'アクセス・シャトル', '交通与班车')}</div>
             <div class="floor-map-cta-sub">${L('인천공항 셔틀버스 · 호텔 셔틀버스 · 지도', 'Airport Shuttle · Hotel Shuttle · Maps', '仁川空港シャトル · ホテルシャトル · 地図', '仁川机场班车 · 酒店班车 · 地图')}</div>
+          </div>
+          <span class="floor-map-cta-arrow">›</span>
+        </button>
+
+        <button class="floor-map-cta" style="background:linear-gradient(135deg,#9A5B0B 0%,#C47C1A 100%);" onclick="openGeneralInfoSheet()">
+          <div>
+            <div class="floor-map-cta-title">ℹ️ ${L('일반 안내 (한국 방문)', 'General Information', '一般案内 (韓国情報)', '实用信息 (韩国指南)')}</div>
+            <div class="floor-map-cta-sub">${L('시차 · 화폐/면세 · 전압 220V · 긴급전화', 'Time Zone · Currency/VAT · 220V · Emergency', '時差 · 通貨/免税 · 220V · 緊急連絡先', '时区 · 货币/退税 · 220V · 紧急电话')}</div>
           </div>
           <span class="floor-map-cta-arrow">›</span>
         </button>
