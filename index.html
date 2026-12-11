@@ -1250,11 +1250,11 @@
     }
     .ipbm-tile-dock {
       flex-shrink: 0;
-      background: linear-gradient(180deg, #09122E 0%, #111F54 55%, #16286B 100%);
+      background: linear-gradient(180deg, #1B1A1E 0%, #26232A 100%);
       padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
     }
 
-    /* 2x3 Translucent Glass Tiles (6-Button Home Dock) */
+    /* 2x3 Distinct Non-Blue Tiles (6-Button Home Dock) */
     .ipbm-tile-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -1264,10 +1264,8 @@
       min-height: 72px;
       border-radius: 15px;
       padding: 11px 13px;
-      background: linear-gradient(145deg, rgba(54, 78, 162, 0.88), rgba(0, 140, 214, 0.68));
-      border: 1.5px solid rgba(255, 255, 255, 0.32);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: linear-gradient(135deg, #4B5563 0%, #6B7280 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
       color: #FFFFFF;
       display: flex;
       flex-direction: row;
@@ -1277,10 +1275,16 @@
       text-align: left;
       position: relative;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(7, 13, 40, 0.30);
-      transition: transform 0.12s ease;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.26);
+      transition: transform 0.12s ease, filter 0.12s ease;
     }
-    .ipbm-tile:active { transform: scale(0.97); }
+    .ipbm-tile.t-program { background: linear-gradient(135deg, #C43B59 0%, #E5627B 100%); }
+    .ipbm-tile.t-my      { background: linear-gradient(135deg, #B56E12 0%, #DC962A 100%); }
+    .ipbm-tile.t-live    { background: linear-gradient(135deg, #0D876E 0%, #1EAC8C 100%); }
+    .ipbm-tile.t-map     { background: linear-gradient(135deg, #6B3B99 0%, #8E57C2 100%); }
+    .ipbm-tile.t-weather { background: linear-gradient(135deg, #C75728 0%, #E67B45 100%); }
+    .ipbm-tile.t-info    { background: linear-gradient(135deg, #4B5563 0%, #6B7280 100%); }
+    .ipbm-tile:active { transform: scale(0.97); filter: brightness(1.08); }
     .ipbm-tile-head {
       min-width: 0;
     }
@@ -1294,7 +1298,7 @@
     .ipbm-tile-sub {
       font-size: 12.5px;
       font-weight: 700;
-      color: rgba(224, 242, 254, 0.95);
+      color: rgba(255, 255, 255, 0.90);
       margin-top: 3px;
       line-height: 1.25;
     }
@@ -2683,7 +2687,7 @@
 
               <div class="ipbm-tile-dock">
                 <div class="ipbm-tile-grid">
-                  <button class="ipbm-tile" onclick="switchTab('program')">
+                  <button class="ipbm-tile t-program" onclick="switchTab('program')">
                     <div class="ipbm-tile-head">
                       <div class="ipbm-tile-kicker">${isKo ? '프로그램' : 'Program'}</div>
                       <div class="ipbm-tile-sub">${isKo ? '전체 일정표' : 'Schedule'}</div>
@@ -2699,7 +2703,7 @@
                     </div>
                   </button>
 
-                  <button class="ipbm-tile" onclick="switchTab('my')">
+                  <button class="ipbm-tile t-my" onclick="switchTab('my')">
                     ${savedIds.size > 0 ? `<span class="ipbm-tile-badge">${savedIds.size}</span>` : ''}
                     <div class="ipbm-tile-head">
                       <div class="ipbm-tile-kicker">${isKo ? '내 스케줄' : 'My Plan'}</div>
@@ -2712,7 +2716,7 @@
                     </div>
                   </button>
 
-                  <button class="ipbm-tile" onclick="openLiveSheet()">
+                  <button class="ipbm-tile t-live" onclick="openLiveSheet()">
                     <div class="ipbm-tile-head">
                       <div class="ipbm-tile-kicker">${isKo ? '실시간 현황' : 'Live Rooms'}</div>
                       <div class="ipbm-tile-sub">${isKo ? '방별 진행' : 'Now On'}</div>
@@ -2725,7 +2729,7 @@
                     </div>
                   </button>
 
-                  <button class="ipbm-tile" onclick="openVenueFloorMap('GRAND')">
+                  <button class="ipbm-tile t-map" onclick="openVenueFloorMap('GRAND')">
                     <div class="ipbm-tile-head">
                       <div class="ipbm-tile-kicker">${isKo ? '행사장 배치도' : 'Floor Map'}</div>
                       <div class="ipbm-tile-sub">${isKo ? '컨벤션 1층' : '1F Halls'}</div>
@@ -2739,7 +2743,7 @@
                     </div>
                   </button>
 
-                  <button class="ipbm-tile" onclick="openWeatherSheet()">
+                  <button class="ipbm-tile t-weather" onclick="openWeatherSheet()">
                     <div class="ipbm-tile-head">
                       <div class="ipbm-tile-kicker">${isKo ? '지역 날씨' : 'Weather'}</div>
                       <div class="ipbm-tile-sub">${isKo ? '인천 영종도' : 'Incheon'}</div>
@@ -2751,7 +2755,7 @@
                     </div>
                   </button>
 
-                  <button class="ipbm-tile" onclick="switchTab('venue')">
+                  <button class="ipbm-tile t-info" onclick="switchTab('venue')">
                     <div class="ipbm-tile-head">
                       <div class="ipbm-tile-kicker">${isKo ? '정보' : 'Info'}</div>
                       <div class="ipbm-tile-sub">${isKo ? '교통·셔틀' : 'Venue & Bus'}</div>
