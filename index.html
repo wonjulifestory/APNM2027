@@ -2661,51 +2661,103 @@
       if (box) box.innerHTML = buildVenueFloorMapHTML();
     }
 
-    function openDirectionsSheet() {
+    let activeDirTab = 'SHUTTLE';
+
+    function setDirTab(tab) {
+      activeDirTab = tab;
+      const box = document.getElementById('directionsSheetBox');
+      if (box) box.innerHTML = buildDirectionsHTML();
+    }
+
+    function buildDirectionsHTML() {
       const t = T[lang];
+      const d = activeDirTab;
+      const tabs = [
+        { id: 'SHUTTLE', label: L('🚌 셔틀버스', '🚌 Shuttle Bus', '🚌 シャトルバス', '🚌 免费班车') },
+        { id: 'CAR', label: L('🚗 자가용', '🚗 Car', '🚗 お車', '🚗 自驾') },
+        { id: 'PUBLIC', label: L('🚆 대중교통', '🚆 Public Transit', '🚆 公共交通', '🚆 公共交通') }
+      ];
+
+      let body = '';
+      if (d === 'SHUTTLE') {
+        body = `
+          <div class="hall-box" style="margin-top:0;">
+            <div class="hall-title">
+              <span>✈️ ${L('인천공항 제1터미널 (T1 · 20분 간격)', 'Incheon Airport T1 (Every 20 min)', '仁川空港 T1 (20分間隔)', '仁川机场 T1 (每20分钟)')}</span>
+              <span class="ai-badge">${L('무료', 'Free', '無料', '免费')}</span>
+            </div>
+            <img src="./assets/transport/Paradise_City_IncheonAirport_T1.png" alt="Incheon Airport T1 3C Shuttle" style="width:100%;height:auto;border-radius:8px;margin:8px 0;display:block;background:#FFF;" />
+            <div class="hall-desc" style="line-height:1.65;">
+              <div>• <b>${L('파라다이스시티 (호텔 B1F 입구 앞)', 'Paradise City (Hotel B1F entrance)', 'パラダイスシティ (B1F入口前)', '百乐达斯城 (酒店B1F入口前)')}</b>: 05:00 ~ 23:00</div>
+              <div>• <b>${L('인천공항 T1 1층 3C 승강장', 'Incheon Airport T1 1F, Gate 3C', '仁川空港 T1 1F 3C乗場', '仁川机场 T1 1层 3C站台')}</b>: 05:10 ~ 23:10</div>
+            </div>
+          </div>
+
+          <div class="hall-box">
+            <div class="hall-title">
+              <span>✈️ ${L('인천공항 제2터미널 (T2 · 60분 간격)', 'Incheon Airport T2 (Every 60 min)', '仁川空港 T2 (60分間隔)', '仁川机场 T2 (每60分钟)')}</span>
+              <span class="ai-badge">${L('무료', 'Free', '無料', '免费')}</span>
+            </div>
+            <img src="./assets/transport/Paradise_City_IncheonAirport_T2.png" alt="Incheon Airport T2 4A Shuttle" style="width:100%;height:auto;border-radius:8px;margin:8px 0;display:block;background:#FFF;" />
+            <div class="hall-desc" style="line-height:1.65;">
+              <div>• <b>${L('파라다이스시티 (호텔 B1F 입구 앞)', 'Paradise City (Hotel B1F entrance)', 'パラダイスシティ (B1F入口前)', '百乐达斯城 (酒店B1F入口前)')}</b>: 05:05 ~ 23:05</div>
+              <div>• <b>${L('인천공항 T2 1층 4A 승강장', 'Incheon Airport T2 1F, Gate 4A', '仁川空港 T2 1F 4A乗場', '仁川机场 T2 1层 4A站台')}</b>: 05:30 ~ 23:30</div>
+            </div>
+          </div>
+        `;
+      } else if (d === 'CAR') {
+        body = `
+          <div class="hall-box" style="margin-top:0;">
+            <div class="hall-title"><span>🚗 ${L('자가용 오시는 길', 'By Car', 'お車でのアクセス', '自驾路线')}</span></div>
+            <div class="hall-desc">${t.venueAddr} · Tel. <a href="tel:+8218338855" style="color:var(--apnm-blue);text-decoration:none;font-weight:700;">+82-1833-8855</a></div>
+            <img src="./assets/transport/Paradise_City_Car.png" alt="Paradise City by Car" style="width:100%;height:auto;border-radius:8px;margin:8px 0;display:block;background:#FFF;" />
+            <div class="btn-grid" style="margin-top:8px;">
+              <a class="action-btn action-blue" target="_blank" rel="noopener"
+                 href="https://maps.google.com/?q=Paradise+City+Incheon+Korea">🗺 ${t.openGoogleMap}</a>
+              <button class="action-btn action-soft" onclick="copyAddress()">📋 ${t.copyAddr}</button>
+              <a class="action-btn action-outline" target="_blank" rel="noopener"
+                 href="https://map.naver.com/p/search/%ED%8C%8C%EB%9D%BC%EB%8B%A4%EC%9D%B4%EC%8A%A4%EC%8B%9C%ED%8B%B0">🟢 ${t.openNaverMap}</a>
+              <a class="action-btn action-outline" target="_blank" rel="noopener"
+                 href="https://map.kakao.com/?q=%ED%8C%8C%EB%9D%BC%EB%8B%A4%EC%9D%B4%EC%8A%A4%EC%8B%9C%ED%8B%B0">🟡 ${t.openKakaoMap}</a>
+            </div>
+          </div>
+        `;
+      } else {
+        body = `
+          <div class="hall-box" style="margin-top:0;">
+            <div class="hall-title"><span>🚇 ${L('지하철 + 버스', 'Subway + Bus', '地下鉄＋バス', '地铁＋公交')}</span></div>
+            <img src="./assets/transport/Paradise_City_Public_Transportation.png" alt="Subway + Bus" style="width:100%;height:auto;border-radius:8px;margin:8px 0;display:block;background:#FFF;" />
+          </div>
+
+          <div class="hall-box">
+            <div class="hall-title"><span>🚝 ${L('지하철 + 자기부상열차', 'Subway + Maglev Train', '地下鉄＋リニアモーターカー', '地铁＋磁悬浮列车')}</span></div>
+            <img src="./assets/transport/Paradise_City_Public_Transportation_Maglev.png" alt="Subway + Maglev Train" style="width:100%;height:auto;border-radius:8px;margin:8px 0;display:block;background:#FFF;" />
+            <div class="hall-desc" style="line-height:1.6;">
+              <div>• ${L('매주 월요일 및 명절(설날·추석) 연휴 휴무', 'Closed on Mondays, Seollal & Chuseok holidays', '毎週月曜・祝日(旧正月・秋夕)運休', '每周一及春节·中秋节假日停运')}</div>
+            </div>
+            <a class="action-btn action-soft" style="width:100%;margin-top:8px;" target="_blank" rel="noopener"
+               href="https://www.p-city.com/front/notice/detail?N_SEQ=5382">🕒 ${L('자기부상열차 시간표 보기 ↗', 'View Maglev Train Timetable ↗', 'リニア時刻表を見る ↗', '查看磁悬浮时刻表 ↗')}</a>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="floor-chip-grid" style="margin-top:0;">
+          ${tabs.map((x) => `
+            <button class="floor-room-btn ${x.id === d ? 'active' : ''}" onclick="setDirTab('${x.id}')">${x.label}</button>
+          `).join('')}
+        </div>
+        ${body}
+      `;
+    }
+
+    function openDirectionsSheet() {
       document.getElementById('detailContent').innerHTML = `
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
           <h2 style="font-size:17px;font-weight:900;color:#1D2088;margin:0;">🚌 ${L('오시는 길', 'Directions & Shuttle', 'アクセス・シャトル', '交通与班车')}</h2>
           <button class="sheet-home-btn" onclick="closeDetail()">← ${L('닫기', 'Close', '閉じる', '关闭')}</button>
         </div>
-
-        <div class="hall-box" style="margin-top:0;">
-          <div class="hall-title"><span>📍 ${t.venueName}</span></div>
-          <div class="hall-desc">${t.venueAddr} · Tel. <a href="tel:+8218338855" style="color:var(--apnm-blue);text-decoration:none;font-weight:700;">+82-1833-8855</a></div>
-          <img src="./assets/paradise_city_map.jpg" alt="Paradise City Complex Map" style="width:100%;height:auto;border-radius:10px;margin-top:8px;border:1px solid #E2E8F0;display:block;" loading="lazy" />
-          <div class="btn-grid" style="margin-top:10px;">
-            <a class="action-btn action-blue" target="_blank" rel="noopener"
-               href="https://maps.google.com/?q=Paradise+City+Incheon+Korea">🗺 ${t.openGoogleMap}</a>
-            <button class="action-btn action-soft" onclick="copyAddress()">📋 ${t.copyAddr}</button>
-            <a class="action-btn action-outline" target="_blank" rel="noopener"
-               href="https://map.naver.com/p/search/%ED%8C%8C%EB%9D%BC%EB%8B%A4%EC%9D%B4%EC%8A%A4%EC%8B%9C%ED%8B%B0">🟢 ${t.openNaverMap}</a>
-            <a class="action-btn action-outline" target="_blank" rel="noopener"
-               href="https://map.kakao.com/?q=%ED%8C%8C%EB%9D%BC%EB%8B%A4%EC%9D%B4%EC%8A%A4%EC%8B%9C%ED%8B%B0">🟡 ${t.openKakaoMap}</a>
-          </div>
-        </div>
-
-        <div class="hall-box">
-          <div class="hall-title">
-            <span>✈️ ${L('인천공항 무료 셔틀버스 (T1 · T2)', 'Incheon Airport Free Shuttle (T1 · T2)', '仁川空港無料シャトルバス (T1・T2)', '仁川机场免费班车 (T1 · T2)')}</span>
-            <span class="ai-badge">${L('공식 시간표', 'Official', '公式時刻表', '官方时刻表')}</span>
-          </div>
-          <div class="hall-desc" style="line-height:1.7;">
-            <div>• <b>${L('제1여객터미널 (T1 · 20분 간격)', 'Terminal 1 (T1 · Every 20 min)', '第1ターミナル (T1 · 20分間隔)', '1号航站楼 (T1 · 每20分钟)')}</b><br/>
-              ${L('파라다이스시티(B1F) 05:00~23:00 · 공항 T1 1층 3C 05:10~23:10', 'Paradise City (B1F) 05:00–23:00 · Airport T1 1F 3C 05:10–23:10', 'パラダイスシティ(B1F) 05:00〜23:00 · 空港T1 1F 3C 05:10〜23:10', '百乐达斯城(B1F) 05:00–23:00 · 机场T1 1层 3C 05:10–23:10')}</div>
-            <div style="margin-top:4px;">• <b>${L('제2여객터미널 (T2 · 60분 간격)', 'Terminal 2 (T2 · Every 60 min)', '第2ターミナル (T2 · 60分間隔)', '2号航站楼 (T2 · 每60分钟)')}</b><br/>
-              ${L('파라다이스시티(B1F) 05:05~23:05 · 공항 T2 1층 4A 05:30~23:30', 'Paradise City (B1F) 05:05–23:05 · Airport T2 1F 4A 05:30–23:30', 'パラダイスシティ(B1F) 05:05〜23:05 · 空港T2 1F 4A 05:30〜23:30', '百乐达斯城(B1F) 05:05–23:05 · 机场T2 1层 4A 05:30–23:30')}</div>
-          </div>
-        </div>
-
-        <div class="hall-box">
-          <div class="hall-title">
-            <span>🏨 ${L('호텔 셔틀버스 · 대중교통', 'Hotel Shuttle & Transit', 'ホテルシャトル・公共交通', '酒店班车与公共交通')}</span>
-          </div>
-          <div class="hall-desc" style="line-height:1.7;">
-            <div>• <b>${L('호텔 승하차 위치', 'Hotel Stop', 'ホテル乗降場', '酒店乘车点')}</b>: ${L('호텔 파라다이스 B1F 입구 앞 버스 정류장', 'Bus station in front of Hotel Paradise B1F entrance', 'ホテルパラダイスB1F入口前バス停', '百乐达斯酒店 B1F 入口前巴士站')}</div>
-            <div>• <b>${L('공항철도 + 셔틀/자기부상열차', 'Subway + Bus / Maglev', '空港鉄道＋シャトル/リニア', '地铁＋班车/磁悬浮列车')}</b>: ${L('인천공항1터미널역 하차 후 연계 (자기부상열차 매주 월요일·명절 휴무)', 'Transfer at Incheon Airport T1 Station (Maglev closed Mondays & holidays)', '仁川空港第1ターミナル駅で乗換 (リニア月曜・祝日運休)', '仁川机场1号航站楼站换乘 (磁悬浮周一及节假日停运)')}</div>
-          </div>
-        </div>
+        <div id="directionsSheetBox">${buildDirectionsHTML()}</div>
       `;
       document.getElementById('detailBackdrop').classList.add('open');
     }
