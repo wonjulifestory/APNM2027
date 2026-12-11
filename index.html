@@ -289,7 +289,22 @@
     /* Main Content Area */
     .main-content {
       flex: 1;
-      padding: 14px 14px calc(86px + env(safe-area-inset-bottom));
+      padding: 14px 14px calc(24px + env(safe-area-inset-bottom));
+    }
+    .sub-home-btn {
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .sub-home-btn:active {
+      background: rgba(255, 255, 255, 0.3);
     }
 
     /* HOME SCREEN — Minimal & Clean (No Hotel Photo, Fits One Screen) */
@@ -1190,7 +1205,7 @@
       flex: 1;
       min-height: 0;
       overflow: hidden;
-      padding: 0 0 calc(58px + env(safe-area-inset-bottom));
+      padding: 0;
       display: flex;
       flex-direction: column;
     }
@@ -1236,19 +1251,19 @@
     .ipbm-tile-dock {
       flex-shrink: 0;
       background: linear-gradient(180deg, #09122E 0%, #111F54 55%, #16286B 100%);
-      padding: 12px 12px 12px;
+      padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
     }
 
-    /* 2x2 Translucent Glass Tiles (IPBM 2027 Skeleton) */
+    /* 2x3 Translucent Glass Tiles (6-Button Home Dock) */
     .ipbm-tile-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 9px;
+      gap: 8px;
     }
     .ipbm-tile {
-      min-height: 82px;
-      border-radius: 15px;
-      padding: 11px 12px;
+      min-height: 68px;
+      border-radius: 14px;
+      padding: 9px 11px;
       background: linear-gradient(145deg, rgba(54, 78, 162, 0.84), rgba(0, 140, 214, 0.60));
       border: 1px solid rgba(255, 255, 255, 0.28);
       backdrop-filter: blur(8px);
@@ -1440,23 +1455,6 @@
 
     <!-- Main Body -->
     <main class="main-content" id="mainContent"></main>
-
-    <!-- Bottom Navigation (4 Tabs — Astryx Bold Color-Stepped Bar) -->
-    <nav class="bottom-nav">
-      <button class="nav-btn active" id="nav-home" onclick="switchTab('home')">
-        <span data-i18n="navHome">홈</span>
-      </button>
-      <button class="nav-btn" id="nav-program" onclick="switchTab('program')">
-        <span data-i18n="navProgram">프로그램</span>
-      </button>
-      <button class="nav-btn" id="nav-my" onclick="switchTab('my')">
-        <span data-i18n="navMy">내 스케줄</span>
-        <span class="nav-count" id="savedCountBadge">0</span>
-      </button>
-      <button class="nav-btn" id="nav-venue" onclick="switchTab('venue')">
-        <span data-i18n="navInfo">정보</span>
-      </button>
-    </nav>
   </div>
 
   <!-- Session Detail Bottom Sheet -->
@@ -2548,6 +2546,110 @@
       `;
     }
 
+    let weatherCache = null;
+
+    function weatherCodeInfo(code, isKo) {
+      if (code === 0) return { icon: '☀️', label: isKo ? '맑음' : 'Clear Sky' };
+      if (code <= 2) return { icon: '⛅', label: isKo ? '구름 조금' : 'Partly Cloudy' };
+      if (code === 3) return { icon: '☁️', label: isKo ? '흐림' : 'Overcast' };
+      if (code === 45 || code === 48) return { icon: '🌫', label: isKo ? '안개' : 'Foggy' };
+      if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return { icon: '🌧', label: isKo ? '비' : 'Rain' };
+      if ((code >= 71 && code <= 77) || (code >= 85 && code <= 86)) return { icon: '🌨', label: isKo ? '눈' : 'Snow' };
+      if (code >= 95) return { icon: '⛈', label: isKo ? '천둥번개' : 'Thunderstorm' };
+      return { icon: '🌤', label: isKo ? '대체로 맑음' : 'Mostly Clear' };
+    }
+
+    function renderWeatherBody(data) {
+      const isKo = lang === 'ko';
+      const cur = data.current;
+      const daily = data.daily;
+      const curInfo = weatherCodeInfo(cur.weather_code, isKo);
+      const dayNamesKo = ['일', '월', '화', '수', '목', '금', '토'];
+      const dayNamesEn = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      return `
+        <div style="background:linear-gradient(135deg,#1D2088 0%,#008CD6 100%);color:#FFF;border-radius:16px;padding:16px;margin-bottom:12px;">
+          <div style="font-size:12px;font-weight:700;opacity:0.88;">📍 ${isKo ? '인천 영종도 · 파라다이스시티' : 'Yeongjongdo, Incheon · Paradise City'}</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="font-size:38px;line-height:1;">${curInfo.icon}</span>
+              <div>
+                <div style="font-size:32px;font-weight:900;line-height:1;">${Math.round(cur.temperature_2m)}°C</div>
+                <div style="font-size:13px;font-weight:700;margin-top:3px;">${curInfo.label}</div>
+              </div>
+            </div>
+            <div style="text-align:right;font-size:12px;line-height:1.65;opacity:0.95;">
+              <div>${isKo ? '체감' : 'Feels'} <b>${Math.round(cur.apparent_temperature)}°C</b></div>
+              <div>${isKo ? '습도' : 'Humidity'} <b>${cur.relative_humidity_2m}%</b></div>
+              <div>${isKo ? '바람' : 'Wind'} <b>${Math.round(cur.wind_speed_10m)} km/h</b></div>
+            </div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:12px;">
+          ${daily.time.map((dt, idx) => {
+            const dObj = new Date(dt + 'T00:00:00+09:00');
+            const label = idx === 0
+              ? (isKo ? '오늘' : 'Today')
+              : `${dObj.getMonth() + 1}/${dObj.getDate()} (${isKo ? dayNamesKo[dObj.getDay()] : dayNamesEn[dObj.getDay()]})`;
+            const info = weatherCodeInfo(daily.weather_code[idx], isKo);
+            const pop = daily.precipitation_probability_max ? daily.precipitation_probability_max[idx] : 0;
+            return `
+              <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:9px 5px;text-align:center;">
+                <div style="font-size:11px;font-weight:800;color:#475569;">${label}</div>
+                <div style="font-size:22px;margin:4px 0;">${info.icon}</div>
+                <div style="font-size:12px;font-weight:900;color:#1D2088;">${Math.round(daily.temperature_2m_max[idx])}° <span style="color:#64748B;font-weight:700;">/${Math.round(daily.temperature_2m_min[idx])}°</span></div>
+                <div style="font-size:10.5px;color:#008CD6;font-weight:700;margin-top:2px;">💧 ${pop}%</div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+        <a class="action-btn action-soft" style="width:100%;" target="_blank" rel="noopener"
+           href="https://search.naver.com/search.naver?query=%EC%9D%B8%EC%B2%9C+%EC%A4%91%EA%B5%AC+%EC%9A%B4%EC%84%9C%EB%8F%99+%EB%82%A0%EC%94%A8">
+          🌐 ${isKo ? '네이버 상세 날씨 보기' : 'View Detailed Forecast'}
+        </a>
+      `;
+    }
+
+    function openWeatherSheet() {
+      const isKo = lang === 'ko';
+      document.getElementById('detailContent').innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+          <h2 style="font-size:16.5px;font-weight:900;color:#1D2088;margin:0;">🌤 ${isKo ? '지역 날씨 (인천 영종도)' : 'Local Weather (Incheon)'}</h2>
+          <button onclick="closeDetail()" style="border:none;background:#F1F5F9;color:#475569;border-radius:999px;width:30px;height:30px;font-weight:800;cursor:pointer;font-size:15px;">✕</button>
+        </div>
+        <div id="weatherSheetBody" style="padding:18px 0;text-align:center;color:#64748B;font-size:13px;font-weight:700;">
+          ${isKo ? '인천 영종도 실시간 날씨를 불러오는 중...' : 'Loading live Incheon weather...'}
+        </div>
+      `;
+      document.getElementById('detailBackdrop').classList.add('open');
+
+      const now = Date.now();
+      if (weatherCache && (now - weatherCache.ts) < 600000) {
+        const el = document.getElementById('weatherSheetBody');
+        if (el) el.outerHTML = `<div id="weatherSheetBody">${renderWeatherBody(weatherCache.data)}</div>`;
+        return;
+      }
+
+      fetch('https://api.open-meteo.com/v1/forecast?latitude=37.4368&longitude=126.4557&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FSeoul&forecast_days=4')
+        .then((r) => r.json())
+        .then((data) => {
+          weatherCache = { ts: Date.now(), data };
+          const el = document.getElementById('weatherSheetBody');
+          if (el) el.outerHTML = `<div id="weatherSheetBody">${renderWeatherBody(data)}</div>`;
+        })
+        .catch(() => {
+          const el = document.getElementById('weatherSheetBody');
+          if (el) {
+            el.innerHTML = `
+              <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:14px;color:#334155;font-size:13px;line-height:1.6;">
+                ${isKo
+                  ? '실시간 날씨를 불러올 수 없습니다.<br/>4월 초 인천 영종도 평균 기온은 <b>7°C ~ 15°C</b>이며 바닷바람이 불 수 있습니다.'
+                  : 'Unable to load live weather.<br/>Early April in Incheon averages <b>7°C – 15°C</b> with coastal breeze.'}
+              </div>
+            `;
+          }
+        });
+    }
+
     function openLiveSheet() {
       const isKo = lang === 'ko';
       document.getElementById('detailContent').innerHTML = `
@@ -2621,15 +2723,42 @@
                     </div>
                   </button>
 
-                  <button class="ipbm-tile" onclick="switchTab('venue')">
+                  <button class="ipbm-tile" onclick="openVenueFloorMap('GRAND')">
                     <div class="ipbm-tile-head">
-                      <div class="ipbm-tile-kicker">${t.tileInfoK}</div>
-                      <div class="ipbm-tile-sub">${t.tileInfoS}</div>
+                      <div class="ipbm-tile-kicker">FLOOR MAP</div>
+                      <div class="ipbm-tile-sub">${isKo ? '행사장 배치도 (1층)' : '1F Venue Floor Map'}</div>
                     </div>
                     <div class="ipbm-tile-ico">
                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                        <circle cx="12" cy="10" r="3"></circle>
+                        <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+                        <line x1="8" y1="2" x2="8" y2="18"></line>
+                        <line x1="16" y1="6" x2="16" y2="22"></line>
+                      </svg>
+                    </div>
+                  </button>
+
+                  <button class="ipbm-tile" onclick="openWeatherSheet()">
+                    <div class="ipbm-tile-head">
+                      <div class="ipbm-tile-kicker">WEATHER</div>
+                      <div class="ipbm-tile-sub">${isKo ? '지역 날씨' : 'Local Weather'}</div>
+                    </div>
+                    <div class="ipbm-tile-ico">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+                      </svg>
+                    </div>
+                  </button>
+
+                  <button class="ipbm-tile" onclick="switchTab('venue')">
+                    <div class="ipbm-tile-head">
+                      <div class="ipbm-tile-kicker">INFO</div>
+                      <div class="ipbm-tile-sub">${isKo ? '정보' : 'Venue & Info'}</div>
+                    </div>
+                    <div class="ipbm-tile-ico">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
                       </svg>
                     </div>
                   </button>
@@ -2815,7 +2944,8 @@
       document.documentElement.classList.toggle('home-locked', isHomeTab);
       document.body.classList.toggle('home-locked', isHomeTab);
       document.getElementById('langToggleBtn').textContent = lang === 'ko' ? 'EN' : '한국어';
-      document.getElementById('savedCountBadge').textContent = savedIds.size;
+      const savedBadgeEl = document.getElementById('savedCountBadge');
+      if (savedBadgeEl) savedBadgeEl.textContent = savedIds.size;
 
       const ddayPill = document.getElementById('headerDdayPill');
       if (ddayPill) {
@@ -2847,6 +2977,7 @@
               <div class="page-title">${t.programTitle}</div>
               <div class="page-subtitle">${t.programSub}</div>
             </div>
+            <button class="sub-home-btn" onclick="switchTab('home')">← ${t.navHome}</button>
           </div>
           <div class="search-box">
             <input id="programSearchInput" class="search-input" type="search"
@@ -2866,8 +2997,13 @@
       } else if (currentTab === 'my') {
         subHeader.classList.remove('hidden');
         subHeader.innerHTML = `
-          <div class="page-title">${t.myTitle}</div>
-          <div class="page-subtitle">${t.mySub}</div>
+          <div class="sub-bar-row">
+            <div>
+              <div class="page-title">${t.myTitle}</div>
+              <div class="page-subtitle">${t.mySub}</div>
+            </div>
+            <button class="sub-home-btn" onclick="switchTab('home')">← ${t.navHome}</button>
+          </div>
           <div class="summary-grid">
             ${[1, 2, 3].map((d) => {
               const cnt = SESSIONS.filter((s) => s.day === d && savedIds.has(s.id)).length;
@@ -2885,8 +3021,13 @@
       } else {
         subHeader.classList.remove('hidden');
         subHeader.innerHTML = `
-          <div class="page-title">${t.venueTitle}</div>
-          <div class="page-subtitle">${t.venueSub}</div>
+          <div class="sub-bar-row">
+            <div>
+              <div class="page-title">${t.venueTitle}</div>
+              <div class="page-subtitle">${t.venueSub}</div>
+            </div>
+            <button class="sub-home-btn" onclick="switchTab('home')">← ${t.navHome}</button>
+          </div>
         `;
         dayTabsEl.innerHTML = '';
         filterEl.innerHTML = '';
