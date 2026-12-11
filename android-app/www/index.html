@@ -2671,7 +2671,8 @@
 
         <div class="hall-box" style="margin-top:0;">
           <div class="hall-title"><span>📍 ${t.venueName}</span></div>
-          <div class="hall-desc">${t.venueAddr}</div>
+          <div class="hall-desc">${t.venueAddr} · Tel. <a href="tel:+8218338855" style="color:var(--apnm-blue);text-decoration:none;font-weight:700;">+82-1833-8855</a></div>
+          <img src="./assets/paradise_city_map.jpg" alt="Paradise City Complex Map" style="width:100%;height:auto;border-radius:10px;margin-top:8px;border:1px solid #E2E8F0;display:block;" loading="lazy" />
           <div class="btn-grid" style="margin-top:10px;">
             <a class="action-btn action-blue" target="_blank" rel="noopener"
                href="https://maps.google.com/?q=Paradise+City+Incheon+Korea">🗺 ${t.openGoogleMap}</a>
@@ -2685,25 +2686,24 @@
 
         <div class="hall-box">
           <div class="hall-title">
-            <span>✈️ ${L('인천공항 셔틀버스', 'Incheon Airport Shuttle', '仁川空港シャトルバス', '仁川机场班车')}</span>
-            <span class="ai-badge">${L('무료', 'Free', '無料', '免费')}</span>
+            <span>✈️ ${L('인천공항 무료 셔틀버스 (T1 · T2)', 'Incheon Airport Free Shuttle (T1 · T2)', '仁川空港無料シャトルバス (T1・T2)', '仁川机场免费班车 (T1 · T2)')}</span>
+            <span class="ai-badge">${L('공식 시간표', 'Official', '公式時刻表', '官方时刻表')}</span>
           </div>
           <div class="hall-desc" style="line-height:1.7;">
-            <div>• <b>${L('제1여객터미널 (T1)', 'Terminal 1 (T1)', '第1ターミナル (T1)', '1号航站楼 (T1)')}</b>: ${L('1층 입국장 3C / 14C 승강장 (약 15~20분 간격 · 소요 약 5~10분)', '1F Arrivals Gate 3C / 14C (Every 15–20 min · ~5–10 min ride)', '1階到着ロビー 3C / 14C 乗場 (約15〜20分間隔 · 所要約5〜10分)', '1层到达大厅 3C / 14C 站台 (约15–20分钟一班 · 车程约5–10分钟)')}</div>
-            <div>• <b>${L('제2여객터미널 (T2)', 'Terminal 2 (T2)', '第2ターミナル (T2)', '2号航站楼 (T2)')}</b>: ${L('1층 입국장 2A 승강장 (약 30분 간격 · 소요 약 15~20분)', '1F Arrivals Gate 2A (Every 30 min · ~15–20 min ride)', '1階到着ロビー 2A 乗場 (約30分間隔 · 所要約15〜20分)', '1层到达大厅 2A 站台 (约30分钟一班 · 车程约15–20分钟)')}</div>
-            <div>• <b>${L('공항철도 (AREX)', 'AREX Train', '空港鉄道 (AREX)', '机场铁路 (AREX)')}</b>: ${L('인천공항1터미널역 하차 후 셔틀버스 연계', 'Transfer to free shuttle at Incheon Airport T1 Station', '仁川空港第1ターミナル駅下車後シャトル乗換', '在仁川机场1号航站楼站换乘免费班车')}</div>
+            <div>• <b>${L('제1여객터미널 (T1 · 20분 간격)', 'Terminal 1 (T1 · Every 20 min)', '第1ターミナル (T1 · 20分間隔)', '1号航站楼 (T1 · 每20分钟)')}</b><br/>
+              ${L('파라다이스시티(B1F) 05:00~23:00 · 공항 T1 1층 3C 05:10~23:10', 'Paradise City (B1F) 05:00–23:00 · Airport T1 1F 3C 05:10–23:10', 'パラダイスシティ(B1F) 05:00〜23:00 · 空港T1 1F 3C 05:10〜23:10', '百乐达斯城(B1F) 05:00–23:00 · 机场T1 1层 3C 05:10–23:10')}</div>
+            <div style="margin-top:4px;">• <b>${L('제2여객터미널 (T2 · 60분 간격)', 'Terminal 2 (T2 · Every 60 min)', '第2ターミナル (T2 · 60分間隔)', '2号航站楼 (T2 · 每60分钟)')}</b><br/>
+              ${L('파라다이스시티(B1F) 05:05~23:05 · 공항 T2 1층 4A 05:30~23:30', 'Paradise City (B1F) 05:05–23:05 · Airport T2 1F 4A 05:30–23:30', 'パラダイスシティ(B1F) 05:05〜23:05 · 空港T2 1F 4A 05:30〜23:30', '百乐达斯城(B1F) 05:05–23:05 · 机场T2 1层 4A 05:30–23:30')}</div>
           </div>
         </div>
 
         <div class="hall-box">
           <div class="hall-title">
-            <span>🏨 ${L('호텔 셔틀버스 (파라다이스시티)', 'Hotel Shuttle (Paradise City)', 'ホテルシャトルバス (パラダイスシティ)', '酒店班车 (百乐达斯城)')}</span>
-            <span class="ai-badge">${L('매일 운행', 'Daily', '毎日運行', '每日运营')}</span>
+            <span>🏨 ${L('호텔 셔틀버스 · 대중교통', 'Hotel Shuttle & Transit', 'ホテルシャトル・公共交通', '酒店班车与公共交通')}</span>
           </div>
           <div class="hall-desc" style="line-height:1.7;">
-            <div>• <b>${L('운행 구간', 'Route', '運行区間', '运营路线')}</b>: ${L('파라다이스시티(호텔 1층 로비) ↔ 인천공항 T1(3C·14C) ↔ T2(2A)', 'Paradise City (1F Hotel Lobby) ↔ Incheon Airport T1 & T2', 'パラダイスシティ(1階ロビー) ↔ 仁川空港 T1・T2', '百乐达斯城(酒店1层大堂) ↔ 仁川机场 T1 · T2')}</div>
-            <div>• <b>${L('운행 시간', 'Hours', '運行時間', '运营时间')}</b>: ${L('05:00 ~ 23:00 (무료 탑승)', '05:00 – 23:00 (Complimentary)', '05:00〜23:00 (無料乗車)', '05:00 – 23:00 (免费乘坐)')}</div>
-            <div>• <b>${L('하차 위치', 'Drop-off', '降車場所', '下车位置')}</b>: ${L('호텔 파라다이스 1층 로비 (컨벤션 1층 학술장 직결)', 'Hotel Paradise 1F Lobby (Direct access to 1F Convention Halls)', 'ホテルパラダイス1階ロビー (1階コンベンション直結)', '百乐达斯酒店1层大堂 (直通1层会场)')}</div>
+            <div>• <b>${L('호텔 승하차 위치', 'Hotel Stop', 'ホテル乗降場', '酒店乘车点')}</b>: ${L('호텔 파라다이스 B1F 입구 앞 버스 정류장', 'Bus station in front of Hotel Paradise B1F entrance', 'ホテルパラダイスB1F入口前バス停', '百乐达斯酒店 B1F 入口前巴士站')}</div>
+            <div>• <b>${L('공항철도 + 셔틀/자기부상열차', 'Subway + Bus / Maglev', '空港鉄道＋シャトル/リニア', '地铁＋班车/磁悬浮列车')}</b>: ${L('인천공항1터미널역 하차 후 연계 (자기부상열차 매주 월요일·명절 휴무)', 'Transfer at Incheon Airport T1 Station (Maglev closed Mondays & holidays)', '仁川空港第1ターミナル駅で乗換 (リニア月曜・祝日運休)', '仁川机场1号航站楼站换乘 (磁悬浮周一及节假日停运)')}</div>
           </div>
         </div>
       `;
@@ -2719,15 +2719,30 @@
         </div>
 
         <div class="hall-box" style="margin-top:0;">
-          <div class="hall-title"><span>APNM 2027 Official Secretariat</span></div>
+          <div class="hall-title"><span>APNM 2027 Secretariat [People-X, Inc.]</span></div>
           <div class="hall-desc" style="line-height:1.65;">
-            <div>• <b>${L('공식 홈페이지', 'Website', '公式サイト', '官方网站')}</b>: https://apnm.kr</div>
-            <div>• <b>${L('사무국 이메일', 'Email', '事務局メール', '秘书处邮箱')}</b>: info@apnm.kr</div>
+            <div>1F, Haeoreum B/D 16, Yeoksam-ro 17 gil, Yeoksam-dong, Gangnam-gu, Seoul 06246, Korea</div>
+            <div>Tel: <a href="tel:+8225665058" style="color:var(--apnm-blue);text-decoration:none;font-weight:700;">+82-2-566-5058</a>, 6067 · Fax: +82-2-566-6087</div>
+            <div>E-mail: <a href="mailto:info@apnm.kr" style="color:var(--apnm-blue);text-decoration:none;font-weight:700;">info@apnm.kr</a></div>
           </div>
-          <div class="btn-grid" style="margin-top:12px;">
+          <div class="btn-grid" style="margin-top:10px;">
             <a class="action-btn action-blue" target="_blank" rel="noopener" href="https://apnm.kr">🌐 ${t.openWeb}</a>
-            <a class="action-btn action-soft" href="mailto:info@apnm.kr">✉ ${t.emailSec}</a>
+            <a class="action-btn action-soft" href="mailto:info@apnm.kr">✉ info@apnm.kr</a>
           </div>
+        </div>
+
+        <div class="hall-box">
+          <div class="hall-title"><span>The Korean Society of Neurogastroenterology and Motility [대한소화기기능성질환·운동학회]</span></div>
+          <div class="hall-desc" style="line-height:1.65;">
+            <div>서울특별시 강남구 선릉로86길 31, 305호 (대치동, 롯데골드로즈2)</div>
+            <div>Tel: <a href="tel:+8225380634" style="color:var(--apnm-blue);text-decoration:none;font-weight:700;">+82-2-538-0634</a> · Fax: +82-2-538-0672</div>
+            <div>E-mail: <a href="mailto:motility@kams.or.kr" style="color:var(--apnm-blue);text-decoration:none;font-weight:700;">motility@kams.or.kr</a></div>
+            <div>대표자: 박무인 · 사업자등록번호: 106-82-11117</div>
+          </div>
+        </div>
+
+        <div style="margin-top:10px;text-align:center;font-size:11px;color:#64748B;">
+          Copyrights The Korean Society of Neurogastroenterology and Motility, All right reserved
         </div>
       `;
       document.getElementById('detailBackdrop').classList.add('open');
@@ -3211,6 +3226,25 @@
           </div>
           <span class="floor-map-cta-arrow">›</span>
         </button>
+
+        <section class="venue-card" style="margin-top:4px;">
+          <div class="venue-body" style="font-size:12px;line-height:1.65;color:#334155;">
+            <div style="font-weight:800;color:#1D2088;font-size:12.5px;">APNM 2027 Secretariat [People-X, Inc.]</div>
+            <div>1F, Haeoreum B/D 16, Yeoksam-ro 17 gil, Yeoksam-dong, Gangnam-gu, Seoul 06246, Korea</div>
+            <div>Tel: <a href="tel:+8225665058" style="color:var(--apnm-blue);text-decoration:none;font-weight:700;">+82-2-566-5058</a>, 6067 · Fax: +82-2-566-6087 · E-mail: <a href="mailto:info@apnm.kr" style="color:var(--apnm-blue);text-decoration:none;font-weight:700;">info@apnm.kr</a></div>
+
+            <div style="height:1px;background:#E2E8F0;margin:12px 0;"></div>
+
+            <div style="font-weight:800;color:#1D2088;font-size:12.5px;">The Korean Society of Neurogastroenterology and Motility [대한소화기기능성질환·운동학회]</div>
+            <div>서울특별시 강남구 선릉로86길 31, 305호 (대치동, 롯데골드로즈2)</div>
+            <div>Tel: <a href="tel:+8225380634" style="color:var(--apnm-blue);text-decoration:none;font-weight:700;">+82-2-538-0634</a> · Fax: +82-2-538-0672 · E-mail: <a href="mailto:motility@kams.or.kr" style="color:var(--apnm-blue);text-decoration:none;font-weight:700;">motility@kams.or.kr</a></div>
+            <div>대표자: 박무인 · 사업자등록번호: 106-82-11117</div>
+
+            <div style="margin-top:10px;padding-top:8px;border-top:1px dashed #E2E8F0;font-size:11px;color:#64748B;">
+              Copyrights The Korean Society of Neurogastroenterology and Motility, All right reserved
+            </div>
+          </div>
+        </section>
       `;
     }
 
