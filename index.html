@@ -1293,21 +1293,21 @@
     }
     .ipbm-tile-dock {
       flex-shrink: 0;
-      background: #008CD6;
-      padding: 0 0 env(safe-area-inset-bottom);
-      border-top: 1px solid rgba(255, 255, 255, 0.45);
+      background: #FFFFFF;
+      padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
+      border-top: 1px solid #E4E8EC;
     }
 
-    /* Official apnm.kr Nav Bar Style (Flat #008CD6 + 1px Crisp Dividers + Bold Centered White/Yellow Text) */
+    /* 6 Individual Rounded APNM #008CD6 Buttons (No Divider Lines) */
     .ipbm-tile-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 1px;
-      background: rgba(255, 255, 255, 0.38);
+      gap: 8px;
+      background: transparent;
     }
     .ipbm-tile {
-      height: 54px;
-      border-radius: 0;
+      height: 48px;
+      border-radius: 12px;
       padding: 0 10px;
       background: #008CD6;
       border: none;
@@ -1320,10 +1320,11 @@
       text-align: center;
       position: relative;
       cursor: pointer;
-      box-shadow: none;
-      transition: background 0.12s ease, color 0.12s ease;
+      box-shadow: 0 3px 8px rgba(0, 140, 214, 0.24);
+      transition: transform 0.12s ease, background 0.12s ease, color 0.12s ease;
     }
     .ipbm-tile:active {
+      transform: scale(0.975);
       background: #0077B8;
       color: #FFF200;
     }
