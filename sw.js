@@ -1,21 +1,16 @@
-const CACHE_NAME = 'apnm2027-v20';
-const ASSETS = [
+const CACHE_NAME = 'apnm2027-v21';
+const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './assets/icon-192.png',
-  './assets/icon-512.png',
-  './assets/apple-touch-icon.png',
   './assets/favicon.png',
   './assets/logo_apnm2027.png',
-  './assets/home_visual.png',
-  './assets/apnm2027_poster.jpg',
-  './assets/venue_banner.png'
+  './assets/apnm2027_poster.webp'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS))
   );
   self.skipWaiting();
 });
@@ -29,26 +24,56 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Bypass GitHub Pages 10-min max-age=600 cache for instant updates, with offline fallback
+// Fast startup: Stale-While-Revalidate for HTML, Cache-First for static assets
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
-  const isDoc = event.request.mode === 'navigate' || event.request.url.endsWith('.html') || event.request.url.endsWith('/');
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+
+  const isDoc =
+    event.request.mode === 'navigate' ||
+    url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('/');
+
+  if (isDoc) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then(async (cache) => {
+        const cached = (await cache.match(event.request)) || (await cache.match('./index.html'));
+        const networkPromise = fetch(event.request, { cache: 'no-cache' })
+          .then((res) => {
+            if (res && res.status === 200 && res.type === 'basic') {
+              cache.put(event.request, res.clone());
+              cache.put('./index.html', res.clone());
+            }
+            return res;
+          })
+          .catch(() => null);
+
+        if (cached) {
+          event.waitUntil(networkPromise);
+          return cached;
+        }
+        const fresh = await networkPromise;
+        return fresh || caches.match('./index.html');
+      })
+    );
+    return;
+  }
+
+  // Static assets: Cache-First with network fallback & background cache fill
   event.respondWith(
-    fetch(event.request, isDoc ? { cache: 'no-store' } : undefined)
-      .then((res) => {
+    caches.open(CACHE_NAME).then(async (cache) => {
+      const cached = await cache.match(event.request);
+      if (cached) return cached;
+      try {
+        const res = await fetch(event.request);
         if (res && res.status === 200 && res.type === 'basic') {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          cache.put(event.request, res.clone());
         }
         return res;
-      })
-      .catch(() => caches.match(event.request).then((c) => c || caches.match('./index.html')))
+      } catch {
+        return new Response('', { status: 504 });
+      }
+    })
   );
 });
-
-
-
-
-
-
-

@@ -11,6 +11,8 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./assets/favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
+  <link rel="preload" as="image" href="./assets/apnm2027_poster.webp" type="image/webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="./assets/logo_apnm2027.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="APNM 2027" />
@@ -1101,6 +1103,11 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
+    }
+    .ipbm-poster-wrap picture {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
     .ipbm-poster-img {
       width: 100%;
@@ -2303,7 +2310,10 @@
           <div class="ipbm-home">
             <section class="ipbm-hero">
               <div class="ipbm-poster-wrap">
-                <img src="./assets/apnm2027_poster.jpg" alt="APNM 2027 Poster" class="ipbm-poster-img" />
+                <picture>
+                  <source srcset="./assets/apnm2027_poster.webp" type="image/webp" />
+                  <img src="./assets/apnm2027_poster.jpg" alt="APNM 2027 Poster" class="ipbm-poster-img" fetchpriority="high" decoding="async" />
+                </picture>
               </div>
 
               <div class="ipbm-tile-dock">
@@ -2485,7 +2495,7 @@
       // INFO / VENUE TAB
       main.innerHTML = `
         <section class="venue-card">
-          <img src="./assets/venue_banner.png" alt="Paradise City Incheon" class="venue-hero-img" />
+          <img src="./assets/venue_banner.png" alt="Paradise City Incheon" class="venue-hero-img" loading="lazy" decoding="async" />
           <div class="venue-body">
             <div class="venue-kicker">${t.venueKicker}</div>
             <div class="venue-name">${t.venueName}</div>
@@ -2660,16 +2670,16 @@
       updateInstallBanner();
     }
 
-    if ('serviceWorker' in navigator) {
+    if ('serviceWorker' in navigator && !window.Capacitor) {
+      const hadController = !!navigator.serviceWorker.controller;
       let swReloading = false;
       navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (swReloading) return;
+        if (!hadController || swReloading) return;
         swReloading = true;
         window.location.reload();
       });
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
-          reg.update().catch(() => {});
           document.addEventListener('visibilitychange', () => {
             if (document.visibilityState === 'visible') reg.update().catch(() => {});
           });
