@@ -2545,8 +2545,6 @@
             <text x="342" y="434" text-anchor="middle" fill="#1E293B" font-size="12.5" font-weight="800">${isKo ? '🚻 화장실·보관' : '🚻 Restrooms'}</text>
           </svg>
         </div>
-        <div class="floor-map-caption">${activeInfo.caption}</div>
-        <div class="floor-map-note">${isKo ? '* 파라다이스시티 컨벤션 1층 공식 규격 기반 안내도' : '* Schematic based on Paradise City Convention 1F specs'}</div>
       `;
     }
 
@@ -2766,7 +2764,6 @@
         </button>
 
         <section class="venue-card">
-          <img src="./assets/venue_banner.png" alt="Paradise City Incheon" class="venue-hero-img" loading="lazy" decoding="async" />
           <div class="venue-body">
             <div class="venue-kicker">${t.venueKicker}</div>
             <div class="venue-name">${t.venueName}</div>
@@ -2779,23 +2776,6 @@
                  href="https://map.naver.com/p/search/%ED%8C%8C%EB%9D%BC%EB%8B%A4%EC%9D%B4%EC%8A%A4%EC%8B%9C%ED%8B%B0">🟢 ${t.openNaverMap}</a>
               <a class="action-btn action-outline" target="_blank" rel="noopener"
                  href="https://map.kakao.com/?q=%ED%8C%8C%EB%9D%BC%EB%8B%A4%EC%9D%B4%EC%8A%A4%EC%8B%9C%ED%8B%B0">🟡 ${t.openKakaoMap}</a>
-            </div>
-          </div>
-        </section>
-
-        <section class="venue-card">
-          <div class="venue-body">
-            <div class="section-heading"><span>🏛 ${t.hallsTitle}</span></div>
-            <div class="hall-box" style="cursor:pointer;" onclick="openVenueFloorMap('GRAND')">
-              <div class="hall-title">
-                <span>Grand Ballroom B+C (1F)</span>
-                <span class="ai-badge">${t.aiBadge}</span>
-              </div>
-              <div class="hall-desc">${t.grandDesc}</div>
-            </div>
-            <div class="hall-box" style="cursor:pointer;" onclick="openVenueFloorMap('EMERALD')">
-              <div class="hall-title"><span>Emerald A+B (1F)</span></div>
-              <div class="hall-desc">${t.emeraldDesc}</div>
             </div>
           </div>
         </section>
