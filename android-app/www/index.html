@@ -1261,17 +1261,19 @@
       gap: 8px;
     }
     .ipbm-tile {
-      min-height: 68px;
-      border-radius: 14px;
-      padding: 9px 11px;
-      background: linear-gradient(145deg, rgba(54, 78, 162, 0.84), rgba(0, 140, 214, 0.60));
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      min-height: 72px;
+      border-radius: 15px;
+      padding: 11px 13px;
+      background: linear-gradient(145deg, rgba(54, 78, 162, 0.88), rgba(0, 140, 214, 0.68));
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       color: #FFFFFF;
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
+      align-items: center;
       justify-content: space-between;
+      gap: 8px;
       text-align: left;
       position: relative;
       cursor: pointer;
@@ -1280,27 +1282,27 @@
     }
     .ipbm-tile:active { transform: scale(0.97); }
     .ipbm-tile-head {
-      padding-right: 18px;
+      min-width: 0;
     }
     .ipbm-tile-kicker {
-      font-size: 12.5px;
+      font-size: clamp(16px, 4.4vw, 18.5px);
       font-weight: 900;
-      letter-spacing: 0.02em;
+      letter-spacing: -0.02em;
       line-height: 1.2;
       color: #FFFFFF;
     }
     .ipbm-tile-sub {
-      font-size: 11px;
-      font-weight: 600;
-      color: rgba(224, 242, 254, 0.92);
-      margin-top: 2px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: rgba(224, 242, 254, 0.95);
+      margin-top: 3px;
       line-height: 1.25;
     }
     .ipbm-tile-ico {
-      align-self: flex-end;
       opacity: 0.92;
       color: #FFFFFF;
       line-height: 0;
+      flex-shrink: 0;
     }
     .ipbm-tile-badge {
       position: absolute;
@@ -2683,8 +2685,8 @@
                 <div class="ipbm-tile-grid">
                   <button class="ipbm-tile" onclick="switchTab('program')">
                     <div class="ipbm-tile-head">
-                      <div class="ipbm-tile-kicker">${t.tileProgramK}</div>
-                      <div class="ipbm-tile-sub">${t.tileProgramS}</div>
+                      <div class="ipbm-tile-kicker">${isKo ? '프로그램' : 'Program'}</div>
+                      <div class="ipbm-tile-sub">${isKo ? '전체 일정표' : 'Schedule'}</div>
                     </div>
                     <div class="ipbm-tile-ico">
                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -2700,8 +2702,8 @@
                   <button class="ipbm-tile" onclick="switchTab('my')">
                     ${savedIds.size > 0 ? `<span class="ipbm-tile-badge">${savedIds.size}</span>` : ''}
                     <div class="ipbm-tile-head">
-                      <div class="ipbm-tile-kicker">${t.tileMyK}</div>
-                      <div class="ipbm-tile-sub">${t.tileMyS}</div>
+                      <div class="ipbm-tile-kicker">${isKo ? '내 스케줄' : 'My Plan'}</div>
+                      <div class="ipbm-tile-sub">${isKo ? '저장한 세션' : 'Saved Talks'}</div>
                     </div>
                     <div class="ipbm-tile-ico">
                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -2712,8 +2714,8 @@
 
                   <button class="ipbm-tile" onclick="openLiveSheet()">
                     <div class="ipbm-tile-head">
-                      <div class="ipbm-tile-kicker">LIVE ROOMS</div>
-                      <div class="ipbm-tile-sub">${isKo ? '방별 실시간 현황' : 'Live by Room'}</div>
+                      <div class="ipbm-tile-kicker">${isKo ? '실시간 현황' : 'Live Rooms'}</div>
+                      <div class="ipbm-tile-sub">${isKo ? '방별 진행' : 'Now On'}</div>
                     </div>
                     <div class="ipbm-tile-ico">
                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -2725,8 +2727,8 @@
 
                   <button class="ipbm-tile" onclick="openVenueFloorMap('GRAND')">
                     <div class="ipbm-tile-head">
-                      <div class="ipbm-tile-kicker">FLOOR MAP</div>
-                      <div class="ipbm-tile-sub">${isKo ? '행사장 배치도 (1층)' : '1F Venue Floor Map'}</div>
+                      <div class="ipbm-tile-kicker">${isKo ? '행사장 배치도' : 'Floor Map'}</div>
+                      <div class="ipbm-tile-sub">${isKo ? '컨벤션 1층' : '1F Halls'}</div>
                     </div>
                     <div class="ipbm-tile-ico">
                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -2739,8 +2741,8 @@
 
                   <button class="ipbm-tile" onclick="openWeatherSheet()">
                     <div class="ipbm-tile-head">
-                      <div class="ipbm-tile-kicker">WEATHER</div>
-                      <div class="ipbm-tile-sub">${isKo ? '지역 날씨' : 'Local Weather'}</div>
+                      <div class="ipbm-tile-kicker">${isKo ? '지역 날씨' : 'Weather'}</div>
+                      <div class="ipbm-tile-sub">${isKo ? '인천 영종도' : 'Incheon'}</div>
                     </div>
                     <div class="ipbm-tile-ico">
                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -2751,8 +2753,8 @@
 
                   <button class="ipbm-tile" onclick="switchTab('venue')">
                     <div class="ipbm-tile-head">
-                      <div class="ipbm-tile-kicker">INFO</div>
-                      <div class="ipbm-tile-sub">${isKo ? '정보' : 'Venue & Info'}</div>
+                      <div class="ipbm-tile-kicker">${isKo ? '정보' : 'Info'}</div>
+                      <div class="ipbm-tile-sub">${isKo ? '교통·셔틀' : 'Venue & Bus'}</div>
                     </div>
                     <div class="ipbm-tile-ico">
                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
