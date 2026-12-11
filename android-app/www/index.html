@@ -2435,6 +2435,80 @@
       if (box) box.innerHTML = buildVenueFloorMapHTML();
     }
 
+    function openDirectionsSheet() {
+      const t = T[lang];
+      const isKo = lang === 'ko';
+      document.getElementById('detailContent').innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+          <h2 style="font-size:17px;font-weight:900;color:#1D2088;margin:0;">🚌 ${isKo ? '오시는 길' : 'Directions & Shuttle'}</h2>
+          <button class="sheet-home-btn" onclick="closeDetail()">← ${isKo ? '닫기' : 'Close'}</button>
+        </div>
+
+        <div class="hall-box" style="margin-top:0;">
+          <div class="hall-title"><span>📍 ${t.venueName}</span></div>
+          <div class="hall-desc">${t.venueAddr}</div>
+          <div class="btn-grid" style="margin-top:10px;">
+            <a class="action-btn action-blue" target="_blank" rel="noopener"
+               href="https://maps.google.com/?q=Paradise+City+Incheon+Korea">🗺 ${t.openGoogleMap}</a>
+            <button class="action-btn action-soft" onclick="copyAddress()">📋 ${t.copyAddr}</button>
+            <a class="action-btn action-outline" target="_blank" rel="noopener"
+               href="https://map.naver.com/p/search/%ED%8C%8C%EB%9D%BC%EB%8B%A4%EC%9D%B4%EC%8A%A4%EC%8B%9C%ED%8B%B0">🟢 ${t.openNaverMap}</a>
+            <a class="action-btn action-outline" target="_blank" rel="noopener"
+               href="https://map.kakao.com/?q=%ED%8C%8C%EB%9D%BC%EB%8B%A4%EC%9D%B4%EC%8A%A4%EC%8B%9C%ED%8B%B0">🟡 ${t.openKakaoMap}</a>
+          </div>
+        </div>
+
+        <div class="hall-box">
+          <div class="hall-title">
+            <span>✈️ ${isKo ? '인천공항 셔틀버스' : 'Incheon Airport Shuttle'}</span>
+            <span class="ai-badge">${isKo ? '무료' : 'Free'}</span>
+          </div>
+          <div class="hall-desc" style="line-height:1.7;">
+            <div>• <b>${isKo ? '제1여객터미널 (T1)' : 'Terminal 1 (T1)'}</b>: ${isKo ? '1층 입국장 3C / 14C 승강장 (약 15~20분 간격 · 소요 약 5~10분)' : '1F Arrivals Gate 3C / 14C (Every 15–20 min · ~5–10 min ride)'}</div>
+            <div>• <b>${isKo ? '제2여객터미널 (T2)' : 'Terminal 2 (T2)'}</b>: ${isKo ? '1층 입국장 2A 승강장 (약 30분 간격 · 소요 약 15~20분)' : '1F Arrivals Gate 2A (Every 30 min · ~15–20 min ride)'}</div>
+            <div>• <b>${isKo ? '공항철도 (AREX)' : 'AREX Train'}</b>: ${isKo ? '인천공항1터미널역 하차 후 셔틀버스 연계' : 'Transfer to free shuttle at Incheon Airport T1 Station'}</div>
+          </div>
+        </div>
+
+        <div class="hall-box">
+          <div class="hall-title">
+            <span>🏨 ${isKo ? '호텔 셔틀버스 (파라다이스시티)' : 'Hotel Shuttle (Paradise City)'}</span>
+            <span class="ai-badge">${isKo ? '매일 운행' : 'Daily'}</span>
+          </div>
+          <div class="hall-desc" style="line-height:1.7;">
+            <div>• <b>${isKo ? '운행 구간' : 'Route'}</b>: ${isKo ? '파라다이스시티(호텔 1층 로비) ↔ 인천공항 T1(3C·14C) ↔ T2(2A)' : 'Paradise City (1F Hotel Lobby) ↔ Incheon Airport T1 & T2'}</div>
+            <div>• <b>${isKo ? '운행 시간' : 'Hours'}</b>: ${isKo ? '05:00 ~ 23:00 (무료 탑승)' : '05:00 – 23:00 (Complimentary)'}</div>
+            <div>• <b>${isKo ? '하차 위치' : 'Drop-off'}</b>: ${isKo ? '호텔 파라다이스 1층 로비 (컨벤션 1층 학술장 직결)' : 'Hotel Paradise 1F Lobby (Direct access to 1F Convention Halls)'}</div>
+          </div>
+        </div>
+      `;
+      document.getElementById('detailBackdrop').classList.add('open');
+    }
+
+    function openSecretariatSheet() {
+      const t = T[lang];
+      const isKo = lang === 'ko';
+      document.getElementById('detailContent').innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+          <h2 style="font-size:17px;font-weight:900;color:#1D2088;margin:0;">🌐 ${isKo ? '홈페이지 · 사무국' : 'Website & Secretariat'}</h2>
+          <button class="sheet-home-btn" onclick="closeDetail()">← ${isKo ? '닫기' : 'Close'}</button>
+        </div>
+
+        <div class="hall-box" style="margin-top:0;">
+          <div class="hall-title"><span>APNM 2027 Official Secretariat</span></div>
+          <div class="hall-desc" style="line-height:1.65;">
+            <div>• <b>${isKo ? '공식 홈페이지' : 'Website'}</b>: https://apnm.kr</div>
+            <div>• <b>${isKo ? '사무국 이메일' : 'Email'}</b>: info@apnm.kr</div>
+          </div>
+          <div class="btn-grid" style="margin-top:12px;">
+            <a class="action-btn action-blue" target="_blank" rel="noopener" href="https://apnm.kr">🌐 ${t.openWeb}</a>
+            <a class="action-btn action-soft" href="mailto:info@apnm.kr">✉ ${t.emailSec}</a>
+          </div>
+        </div>
+      `;
+      document.getElementById('detailBackdrop').classList.add('open');
+    }
+
     function openVenueFloorMap(zone) {
       if (zone) activeVenueZone = zone;
       const isKo = lang === 'ko';
@@ -2891,56 +2965,31 @@
         return;
       }
 
-      // INFO / VENUE TAB
+      // INFO / VENUE TAB — Clean 3-Button Hub
       main.innerHTML = `
-        <button class="floor-map-cta" onclick="openVenueFloorMap('GRAND')">
+        <button class="floor-map-cta" style="background:linear-gradient(135deg,#5B2E8A 0%,#7E44B8 100%);" onclick="openVenueFloorMap('GRAND')">
           <div>
-            <div class="floor-map-cta-title">🗺 ${isKo ? '행사장 배치도 보기' : 'View Venue Floor Map'}</div>
+            <div class="floor-map-cta-title">🗺 ${isKo ? '행사장 배치도' : 'Venue Floor Map'}</div>
             <div class="floor-map-cta-sub">${isKo ? 'Grand Ballroom B+C · Emerald A+B · 등록/포스터 (1층)' : 'Grand Ballroom B+C · Emerald A+B · Foyer (1F)'}</div>
           </div>
           <span class="floor-map-cta-arrow">›</span>
         </button>
 
-        <section class="venue-card">
-          <div class="venue-body">
-            <div class="venue-kicker">${t.venueKicker}</div>
-            <div class="venue-name">${t.venueName}</div>
-            <div class="venue-addr">${t.venueAddr}</div>
-            <div class="btn-grid">
-              <a class="action-btn action-blue" target="_blank" rel="noopener"
-                 href="https://maps.google.com/?q=Paradise+City+Incheon+Korea">🗺 ${t.openGoogleMap}</a>
-              <button class="action-btn action-soft" onclick="copyAddress()">📋 ${t.copyAddr}</button>
-              <a class="action-btn action-outline" target="_blank" rel="noopener"
-                 href="https://map.naver.com/p/search/%ED%8C%8C%EB%9D%BC%EB%8B%A4%EC%9D%B4%EC%8A%A4%EC%8B%9C%ED%8B%B0">🟢 ${t.openNaverMap}</a>
-              <a class="action-btn action-outline" target="_blank" rel="noopener"
-                 href="https://map.kakao.com/?q=%ED%8C%8C%EB%9D%BC%EB%8B%A4%EC%9D%B4%EC%8A%A4%EC%8B%9C%ED%8B%B0">🟡 ${t.openKakaoMap}</a>
-            </div>
+        <button class="floor-map-cta" style="background:linear-gradient(135deg,#0A6F5A 0%,#14947A 100%);" onclick="openDirectionsSheet()">
+          <div>
+            <div class="floor-map-cta-title">🚌 ${isKo ? '오시는 길' : 'Directions & Shuttle'}</div>
+            <div class="floor-map-cta-sub">${isKo ? '인천공항 셔틀버스 · 호텔 셔틀버스 · 지도' : 'Airport Shuttle · Hotel Shuttle · Maps'}</div>
           </div>
-        </section>
+          <span class="floor-map-cta-arrow">›</span>
+        </button>
 
-        <section class="venue-card">
-          <div class="venue-body">
-            <div class="section-heading">
-              <span>🚌 ${t.shuttleTitle}</span>
-              <span class="ai-badge">${t.shuttleInterval}</span>
-            </div>
-            <div class="hall-desc" style="margin-top:0;line-height:1.7;">
-              <div>• <b>${t.shuttleT1}</b></div>
-              <div>• <b>${t.shuttleT2}</b></div>
-              <div>• ${t.shuttleDrop}</div>
-            </div>
+        <button class="floor-map-cta" style="background:linear-gradient(135deg,#374151 0%,#526071 100%);" onclick="openSecretariatSheet()">
+          <div>
+            <div class="floor-map-cta-title">🌐 ${isKo ? '홈페이지 · 사무국' : 'Website & Secretariat'}</div>
+            <div class="floor-map-cta-sub">${isKo ? 'apnm.kr 공식 홈페이지 · 사무국 문의' : 'apnm.kr Official Site · Secretariat Email'}</div>
           </div>
-        </section>
-
-        <section class="venue-card">
-          <div class="venue-body">
-            <div class="section-heading"><span>🌐 ${t.officialTitle}</span></div>
-            <div class="btn-grid" style="margin-top:0;">
-              <a class="action-btn action-blue" target="_blank" rel="noopener" href="https://apnm.kr">${t.openWeb}</a>
-              <a class="action-btn action-soft" href="mailto:info@apnm.kr">✉ ${t.emailSec}</a>
-            </div>
-          </div>
-        </section>
+          <span class="floor-map-cta-arrow">›</span>
+        </button>
       `;
     }
 
