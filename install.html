@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>APNM 2027 앱 설치</title>
+  <meta name="theme-color" content="#008CD6" />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: linear-gradient(160deg, #0D1B4C 0%, #1D2088 45%, #008CD6 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+      color: #0F172A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 14px;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #FFFFFF;
+      border-radius: 24px;
+      padding: 24px 20px 22px;
+      box-shadow: 0 20px 50px rgba(7, 15, 45, 0.35);
+      text-align: center;
+    }
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .logo { height: 26px; width: auto; display: block; }
+    .lang-sel {
+      border: 1.5px solid #008CD6;
+      background: #FFFFFF;
+      color: #1D2088;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 999px;
+      outline: none;
+    }
+    .app-icon {
+      width: 78px;
+      height: 78px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0, 140, 214, 0.25);
+      margin: 4px auto 12px;
+      display: block;
+    }
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 900;
+      color: #1D2088;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      margin: 6px 0 18px;
+      font-size: 13.5px;
+      color: #475569;
+      line-height: 1.45;
+      font-weight: 600;
+    }
+    .device-badge {
+      display: inline-block;
+      background: #EBF6FC;
+      color: #0369A1;
+      border: 1px solid #BAE6FD;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 16px 18px;
+      border: none;
+      border-radius: 14px;
+      background: #008CD6;
+      color: #FFFFFF;
+      font-size: 17px;
+      font-weight: 900;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 140, 214, 0.30);
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .btn-primary:active {
+      transform: scale(0.98);
+      background: #0077B8;
+      color: #FFF200;
+    }
+    .btn-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 10px;
+      padding: 13px 16px;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 14px;
+      background: #F8FAFC;
+      color: #1E293B;
+      font-size: 15px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .steps {
+      margin-top: 16px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 13px 14px;
+      text-align: left;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #334155;
+    }
+    .steps-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: #1D2088;
+      margin-bottom: 6px;
+    }
+    .qr-box {
+      margin-top: 16px;
+      padding: 12px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+    }
+    .qr-img {
+      width: 156px;
+      height: 156px;
+      display: block;
+      margin: 0 auto 6px;
+      border-radius: 8px;
+    }
+    .qr-cap {
+      font-size: 12px;
+      color: #64748B;
+      font-weight: 700;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="top-row">
+      <img src="./assets/logo_apnm2027.png" alt="APNM 2027" class="logo" />
+      <select id="langSel" class="lang-sel" onchange="renderInstall(this.value)">
+        <option value="ko">한국어</option>
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+        <option value="zh">中文</option>
+      </select>
+    </div>
+
+    <img src="./assets/icon-192.png" alt="APNM 2027 Icon" class="app-icon" />
+    <h1 id="tTitle">APNM 2027 앱 설치</h1>
+    <p id="tSub" class="sub">2027. 4. 1 – 4. 3 · 인천 파라다이스시티</p>
+
+    <div id="deviceBadge" class="device-badge"></div>
+    <div id="ctaArea"></div>
+    <div id="stepsBox" class="steps"></div>
+
+    <div id="qrBox" class="qr-box hidden">
+      <img src="./assets/install_qr.png" alt="APNM 2027 Install QR" class="qr-img" />
+      <div id="tQrCap" class="qr-cap">스마트폰 카메라로 스캔하면 바로 설치됩니다</div>
+    </div>
+  </main>
+
+  <script>
+    const ua = navigator.userAgent || '';
+    const isIOS = /iPhone|iPad|iPod/i.test(ua);
+    const isAndroid = /Android/i.test(ua);
+    const isMobile = isIOS || isAndroid;
+
+    const I18N = {
+      ko: {
+        title: 'APNM 2027 앱 설치',
+        sub: '2027. 4. 1(목) – 4. 3(토) · 인천 파라다이스시티',
+        badgeAnd: '📱 Android 기기 감지됨',
+        badgeIOS: '🍎 iPhone / iPad 감지됨',
+        badgePC: '💻 PC 접속 — 스마트폰으로 스캔하세요',
+        btnApk: '📲 Android 앱 바로 설치 (APK)',
+        btnWeb: '🌐 설치 없이 웹앱 바로 열기',
+        btnIOS: '🚀 APNM 2027 앱 열기',
+        stepsTitleAnd: '간단 설치 방법 (10초)',
+        stepsAnd: '1. 위 <b>[Android 앱 바로 설치]</b> 버튼 클릭<br/>2. 다운로드 완료 후 <b>열기</b> → <b>설치</b> 선택<br/>3. 보안 안내가 뜨면 <b>무시하고 설치</b> 선택',
+        stepsTitleIOS: 'iPhone 홈 화면에 앱 추가 (10초)',
+        stepsIOS: '1. 위 <b>[APNM 2027 앱 열기]</b> 클릭 (Safari 권장)<br/>2. 하단 <b>공유 (↑)</b> 버튼 누르기<br/>3. <b>홈 화면에 추가</b> 선택 → 완료!',
+        stepsTitlePC: '설치 안내',
+        stepsPC: '• <b>Android</b>: APK 다운로드 후 바로 설치<br/>• <b>iPhone</b>: Safari에서 열고 <b>홈 화면에 추가</b>',
+        qrCap: '스마트폰 카메라로 스캔하면 바로 설치 페이지가 열립니다'
+      },
+      en: {
+        title: 'Install APNM 2027 App',
+        sub: 'April 1–3, 2027 · Paradise City, Incheon',
+        badgeAnd: '📱 Android Device Detected',
+        badgeIOS: '🍎 iPhone / iPad Detected',
+        badgePC: '💻 Desktop — Scan QR with Your Phone',
+        btnApk: '📲 Download Android App (APK)',
+        btnWeb: '🌐 Open Web App Directly',
+        btnIOS: '🚀 Open APNM 2027 App',
+        stepsTitleAnd: 'Quick Install (10 sec)',
+        stepsAnd: '1. Tap <b>[Download Android App]</b> above<br/>2. Open the downloaded file & tap <b>Install</b><br/>3. Allow installation if prompted',
+        stepsTitleIOS: 'Add to iPhone Home Screen (10 sec)',
+        stepsIOS: '1. Tap <b>[Open APNM 2027 App]</b> in Safari<br/>2. Tap the bottom <b>Share (↑)</b> button<br/>3. Tap <b>Add to Home Screen</b>',
+        stepsTitlePC: 'How to Install',
+        stepsPC: '• <b>Android</b>: Download & install APK directly<br/>• <b>iPhone</b>: Open in Safari → <b>Add to Home Screen</b>',
+        qrCap: 'Scan with your phone camera to install instantly'
+      },
+      ja: {
+        title: 'APNM 2027 アプリ設置',
+        sub: '2027年4月1日–3日 · 仁川パラダイスシティ',
+        badgeAnd: '📱 Android端末を検出',
+        badgeIOS: '🍎 iPhone / iPadを検出',
+        badgePC: '💻 PC — スマホでQRをスキャン',
+        btnApk: '📲 Androidアプリをインストール (APK)',
+        btnWeb: '🌐 ウェブアプリをすぐ開く',
+        btnIOS: '🚀 APNM 2027 アプリを開く',
+        stepsTitleAnd: '簡単インストール (10秒)',
+        stepsAnd: '1. 上の<b>[Androidアプリをインストール]</b>をタップ<br/>2. ダウンロード後、ファイルを開いて<b>インストール</b>',
+        stepsTitleIOS: 'iPhoneホーム画面に追加 (10秒)',
+        stepsIOS: '1. Safariで<b>[APNM 2027 アプリを開く]</b>をタップ<br/>2. 下部の<b>共有(↑)</b> → <b>ホーム画面に追加</b>',
+        stepsTitlePC: 'インストール案内',
+        stepsPC: '• <b>Android</b>: APKをダウンロードして設置<br/>• <b>iPhone</b>: Safariで開き<b>ホーム画面に追加</b>',
+        qrCap: 'スマホのカメラでスキャンしてすぐインストール'
+      },
+      zh: {
+        title: '安装 APNM 2027 应用',
+        sub: '2027年4月1日–3日 · 仁川百乐达斯城',
+        badgeAnd: '📱 已识别 Android 设备',
+        badgeIOS: '🍎 已识别 iPhone / iPad',
+        badgePC: '💻 电脑端 — 请用手机扫码安装',
+        btnApk: '📲 一键下载 Android 应用 (APK)',
+        btnWeb: '🌐 直接打开网页版应用',
+        btnIOS: '🚀 打开 APNM 2027 应用',
+        stepsTitleAnd: '快速安装步骤 (10秒)',
+        stepsAnd: '1. 点击上方 <b>[一键下载 Android 应用]</b><br/>2. 下载完成后点击<b>打开</b> → <b>安装</b>',
+        stepsTitleIOS: 'iPhone 添加到主屏幕 (10秒)',
+        stepsIOS: '1. 用 Safari 点击<b>[打开 APNM 2027 应用]</b><br/>2. 点击底部<b>分享(↑)</b> → <b>添加到主屏幕</b>',
+        stepsTitlePC: '安装说明',
+        stepsPC: '• <b>Android</b>: 直接下载 APK 安装<br/>• <b>iPhone</b>: Safari 打开后<b>添加到主屏幕</b>',
+        qrCap: '使用手机相机扫描二维码即可快速安装'
+      }
+    };
+
+    function renderInstall(l) {
+      const t = I18N[l] || I18N.ko;
+      document.documentElement.lang = l;
+      document.getElementById('langSel').value = l;
+      document.getElementById('tTitle').textContent = t.title;
+      document.getElementById('tSub').textContent = t.sub;
+      document.getElementById('tQrCap').textContent = t.qrCap;
+
+      const badge = document.getElementById('deviceBadge');
+      const cta = document.getElementById('ctaArea');
+      const steps = document.getElementById('stepsBox');
+      const qr = document.getElementById('qrBox');
+
+      if (isAndroid) {
+        badge.textContent = t.badgeAnd;
+        cta.innerHTML = `
+          <a class="btn-primary" href="./APNM2027.apk" download="APNM2027.apk">${t.btnApk}</a>
+          <a class="btn-secondary" href="./">${t.btnWeb}</a>
+        `;
+        steps.innerHTML = `<div class="steps-title">${t.stepsTitleAnd}</div>${t.stepsAnd}`;
+        qr.classList.add('hidden');
+      } else if (isIOS) {
+        badge.textContent = t.badgeIOS;
+        cta.innerHTML = `
+          <a class="btn-primary" href="./">${t.btnIOS}</a>
+        `;
+        steps.innerHTML = `<div class="steps-title">${t.stepsTitleIOS}</div>${t.stepsIOS}`;
+        qr.classList.add('hidden');
+      } else {
+        badge.textContent = t.badgePC;
+        cta.innerHTML = `
+          <a class="btn-primary" href="./APNM2027.apk" download="APNM2027.apk">${t.btnApk}</a>
+          <a class="btn-secondary" href="./">${t.btnWeb}</a>
+        `;
+        steps.innerHTML = `<div class="steps-title">${t.stepsTitlePC}</div>${t.stepsPC}`;
+        qr.classList.remove('hidden');
+      }
+    }
+
+    const navLang = (navigator.language || 'ko').slice(0, 2).toLowerCase();
+    renderInstall(['ko', 'en', 'ja', 'zh'].includes(navLang) ? navLang : 'ko');
+  </script>
+</body>
+</html>
