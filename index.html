@@ -2920,108 +2920,123 @@
             <a class="action-btn action-soft" href="tel:+8218338855">📞 +82-1833-8855</a>
           </div>
         ` : `
-        <div class="floor-map-stage">
-          <svg class="floor-map-svg" viewBox="0 0 440 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L('파라다이스시티 컨벤션 1층 배치도', 'Paradise City Convention 1F Floor Map', 'パラダイスシティ1Fマップ', '百乐达斯城1层平面图')}">
+        <div class="floor-map-stage" style="background:#FFFFFF;padding:8px 6px;">
+          <svg class="floor-map-svg" viewBox="0 0 440 550" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L('파라다이스시티 컨벤션 1층 설계도면', 'Paradise City Convention 1F Architectural Floor Plan', 'パラダイスシティ1F図面', '百乐达斯城1层建筑平面图')}">
             <defs>
-              <pattern id="gridPat" width="20" height="20" patternUnits="userSpaceOnUse">
-                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#E2E8F0" stroke-width="0.7"/>
-              </pattern>
+              <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F172A"/>
+              </marker>
+              <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#008CD6"/>
+              </marker>
             </defs>
-            <rect x="0" y="0" width="440" height="540" fill="#F8FAFC"/>
-            <rect x="0" y="0" width="440" height="540" fill="url(#gridPat)"/>
 
-            <!-- Top Header Strip -->
-            <rect x="10" y="10" width="150" height="28" rx="14" fill="#1D2088"/>
-            <text x="85" y="29" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">CONVENTION · 1F</text>
+            <!-- Pure White Architectural Sheet + Outer Drafting Frame -->
+            <rect x="0" y="0" width="440" height="550" fill="#FFFFFF"/>
+            <rect x="8" y="8" width="424" height="534" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+
+            <!-- CAD Title Block -->
+            <text x="20" y="30" fill="#0F172A" font-size="13" font-weight="900" letter-spacing="0.06em">CONVENTION 1F · FLOOR PLAN</text>
+            <line x1="20" y1="38" x2="420" y2="38" stroke="#0F172A" stroke-width="1.2"/>
+
+            <!-- Outer Building Envelope (with Lobby opening at bottom center) -->
+            <path d="M 20 50 L 420 50 L 420 472 L 295 472 M 145 472 L 20 472 L 20 50" fill="none" stroke="#0F172A" stroke-width="3"/>
 
             <!-- 1. GRAND BALLROOM (TOP) -->
-            <g>
-              <rect x="10" y="48" width="84" height="126" rx="10" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5"/>
-              <text x="52" y="102" text-anchor="middle" fill="#64748B" font-size="12" font-weight="800">Grand</text>
-              <text x="52" y="119" text-anchor="middle" fill="#64748B" font-size="12" font-weight="800">Ballroom</text>
-              <text x="52" y="143" text-anchor="middle" fill="#475569" font-size="17" font-weight="900">A</text>
+            <!-- Section A -->
+            <rect x="20" y="50" width="84" height="122" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.8"/>
+            <text x="62" y="103" text-anchor="middle" fill="#64748B" font-size="11.5" font-weight="700">Grand</text>
+            <text x="62" y="119" text-anchor="middle" fill="#64748B" font-size="11.5" font-weight="700">Ballroom</text>
+            <text x="62" y="140" text-anchor="middle" fill="#475569" font-size="16" font-weight="900">A</text>
 
-              <g class="map-zone ${gActive ? 'active-zone' : ''}" onclick="setVenueZone('GRAND')">
-                <rect x="100" y="48" width="330" height="126" rx="10"
-                  fill="${gActive ? '#FEE2E2' : '#DBEAFE'}"
-                  stroke="${gActive ? '#E11D48' : '#008CD6'}"
-                  stroke-width="${gActive ? '4' : '2.2'}"/>
-                <line x1="265" y1="56" x2="265" y2="164" stroke="${gActive ? '#FDA4AF' : '#93C5FD'}" stroke-width="1.8" stroke-dasharray="6 4"/>
-                <text x="265" y="96" text-anchor="middle" fill="${gActive ? '#9F1239' : '#1D2088'}" font-size="20" font-weight="900">Grand Ballroom B+C</text>
-                <text x="182" y="132" text-anchor="middle" fill="${gActive ? '#BE123C' : '#364EA2'}" font-size="16" font-weight="800">B</text>
-                <text x="348" y="132" text-anchor="middle" fill="${gActive ? '#BE123C' : '#364EA2'}" font-size="16" font-weight="800">C</text>
-                <!-- Entrance Doors -->
-                <rect x="166" y="169" width="32" height="9" rx="3" fill="#0F172A"/>
-                <rect x="249" y="169" width="32" height="9" rx="3" fill="#0F172A"/>
-                <rect x="332" y="169" width="32" height="9" rx="3" fill="#0F172A"/>
-                ${gActive ? `<circle cx="265" cy="48" r="8" fill="#E11D48" stroke="#FFFFFF" stroke-width="3"/>` : ''}
-              </g>
+            <!-- Section B + C -->
+            <g class="map-zone" onclick="setVenueZone('GRAND')">
+              <rect x="104" y="50" width="316" height="122"
+                fill="${gActive ? '#DBEAFE' : '#F1F5F9'}"
+                stroke="${gActive ? '#008CD6' : '#0F172A'}"
+                stroke-width="${gActive ? '3.5' : '2'}"/>
+              <!-- Movable partition dashed line -->
+              <line x1="262" y1="54" x2="262" y2="168" stroke="#64748B" stroke-width="1.2" stroke-dasharray="5 4"/>
+              <text x="262" y="98" text-anchor="middle" fill="${gActive ? '#0369A1' : '#0F172A'}" font-size="19.5" font-weight="900">Grand Ballroom B+C</text>
+              <text x="183" y="134" text-anchor="middle" fill="${gActive ? '#008CD6' : '#475569'}" font-size="15.5" font-weight="800">B</text>
+              <text x="341" y="134" text-anchor="middle" fill="${gActive ? '#008CD6' : '#475569'}" font-size="15.5" font-weight="800">C</text>
+              <!-- Architectural double-door openings -->
+              <rect x="168" y="168" width="28" height="8" fill="#FFFFFF"/>
+              <path d="M 168 172 A 14 14 0 0 0 182 186 M 196 172 A 14 14 0 0 1 182 186" fill="none" stroke="#475569" stroke-width="1"/>
+              <rect x="248" y="168" width="28" height="8" fill="#FFFFFF"/>
+              <path d="M 248 172 A 14 14 0 0 0 262 186 M 276 172 A 14 14 0 0 1 262 186" fill="none" stroke="#475569" stroke-width="1"/>
+              <rect x="328" y="168" width="28" height="8" fill="#FFFFFF"/>
+              <path d="M 328 172 A 14 14 0 0 0 342 186 M 356 172 A 14 14 0 0 1 342 186" fill="none" stroke="#475569" stroke-width="1"/>
             </g>
 
-            <!-- 2. CONVENTION FOYER & REGISTRATION (MIDDLE — DEFAULT) -->
-            <g class="map-zone ${fActive ? 'active-zone' : ''}" onclick="setVenueZone('FOYER')">
-              <rect x="10" y="192" width="420" height="114" rx="12"
-                fill="${fActive ? '#FEF2F2' : '#FEF9C3'}"
-                stroke="${fActive ? '#E11D48' : '#D97706'}"
-                stroke-width="${fActive ? '4' : '2'}"/>
-              <text x="220" y="218" text-anchor="middle" fill="${fActive ? '#9F1239' : '#92400E'}" font-size="15" font-weight="900">FOYER · ${L('중앙 로비 (1F)', 'MAIN LOBBY (1F)', 'メインロビー (1F)', '中央大厅 (1F)')}</text>
+            <!-- 2. CONVENTION FOYER (MIDDLE OPEN HALL — DEFAULT) -->
+            <g class="map-zone" onclick="setVenueZone('FOYER')">
+              <rect x="22" y="188" width="396" height="120"
+                fill="${fActive ? '#EBF6FC' : '#FFFFFF'}"
+                stroke="${fActive ? '#008CD6' : '#94A3B8'}"
+                stroke-width="${fActive ? '3' : '1'}"
+                stroke-dasharray="${fActive ? 'none' : '4 3'}"/>
+              <text x="220" y="210" text-anchor="middle" fill="${fActive ? '#0369A1' : '#475569'}" font-size="13.5" font-weight="900" letter-spacing="0.04em">FOYER · ${L('중앙 로비 (1F)', 'MAIN LOBBY (1F)', 'メインロビー (1F)', '中央大厅 (1F)')}</text>
 
               <!-- Registration Desk -->
-              <rect x="20" y="230" width="146" height="64" rx="10"
-                fill="${fActive ? '#E11D48' : '#FFFFFF'}"
-                stroke="${fActive ? '#9F1239' : '#D97706'}" stroke-width="2"/>
-              <text x="93" y="268" text-anchor="middle" fill="${fActive ? '#FFFFFF' : '#9F1239'}" font-size="16.5" font-weight="900">${L('등록 데스크', 'Registration', '受付デスク', '注册处')}</text>
+              <rect x="34" y="224" width="140" height="68"
+                fill="${fActive ? '#008CD6' : '#F1F5F9'}"
+                stroke="${fActive ? '#0369A1' : '#0F172A'}" stroke-width="2"/>
+              <text x="104" y="264" text-anchor="middle" fill="${fActive ? '#FFFFFF' : '#0F172A'}" font-size="16" font-weight="900">${L('등록 데스크', 'Registration', '受付デスク', '注册处')}</text>
 
               <!-- Poster & Exhibition -->
-              <rect x="176" y="230" width="128" height="64" rx="10" fill="#FFFFFF" stroke="${fActive ? '#FDA4AF' : '#FCD34D'}" stroke-width="1.6"/>
-              <text x="240" y="268" text-anchor="middle" fill="#0F172A" font-size="15.5" font-weight="900">${L('포스터 · 전시', 'Poster', 'ポスター', '壁报 · 展区')}</text>
+              <rect x="184" y="224" width="118" height="68" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+              <text x="243" y="264" text-anchor="middle" fill="#0F172A" font-size="15" font-weight="800">${L('포스터 · 전시', 'Poster', 'ポスター', '壁报 · 展区')}</text>
 
               <!-- Lounge & Info -->
-              <rect x="314" y="230" width="106" height="64" rx="10" fill="#FFFFFF" stroke="${fActive ? '#FDA4AF' : '#FCD34D'}" stroke-width="1.6"/>
-              <text x="367" y="268" text-anchor="middle" fill="#0F172A" font-size="15" font-weight="900">${L('휴게 · 안내', 'Lounge', '休憩・案内', '休息 · 咨询')}</text>
-              ${fActive ? `<circle cx="93" cy="192" r="8" fill="#E11D48" stroke="#FFFFFF" stroke-width="3"/>` : ''}
+              <rect x="312" y="224" width="94" height="68" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
+              <text x="359" y="264" text-anchor="middle" fill="#0F172A" font-size="14.5" font-weight="800">${L('휴게 · 안내', 'Lounge', '休憩・案内', '休息 · 咨询')}</text>
             </g>
 
-            <!-- 3. LOWER ROW: EMERALD A+B (LEFT) + FACILITIES (RIGHT) -->
-            <g class="map-zone ${eActive ? 'active-zone' : ''}" onclick="setVenueZone('EMERALD')">
-              <rect x="10" y="320" width="214" height="154" rx="10"
-                fill="${eActive ? '#FEE2E2' : '#CCFBF1'}"
-                stroke="${eActive ? '#E11D48' : '#00ABBD'}"
-                stroke-width="${eActive ? '4' : '2.2'}"/>
-              <rect x="62" y="316" width="28" height="8" rx="3" fill="#0F172A"/>
-              <rect x="144" y="316" width="28" height="8" rx="3" fill="#0F172A"/>
-              <line x1="117" y1="330" x2="117" y2="464" stroke="${eActive ? '#FDA4AF' : '#5EEAD4'}" stroke-width="1.8" stroke-dasharray="6 4"/>
-              <text x="117" y="378" text-anchor="middle" fill="${eActive ? '#9F1239' : '#0F766E'}" font-size="19.5" font-weight="900">Emerald A+B</text>
-              <text x="64" y="422" text-anchor="middle" fill="${eActive ? '#BE123C' : '#0D9488'}" font-size="16" font-weight="800">A</text>
-              <text x="170" y="422" text-anchor="middle" fill="${eActive ? '#BE123C' : '#0D9488'}" font-size="16" font-weight="800">B</text>
-              ${eActive ? `<circle cx="117" cy="320" r="8" fill="#E11D48" stroke="#FFFFFF" stroke-width="3"/>` : ''}
+            <!-- 3. LOWER LEFT: EMERALD A+B -->
+            <g class="map-zone" onclick="setVenueZone('EMERALD')">
+              <rect x="20" y="324" width="194" height="148"
+                fill="${eActive ? '#DBEAFE' : '#F1F5F9'}"
+                stroke="${eActive ? '#008CD6' : '#0F172A'}"
+                stroke-width="${eActive ? '3.5' : '2'}"/>
+              <line x1="117" y1="328" x2="117" y2="468" stroke="#64748B" stroke-width="1.2" stroke-dasharray="5 4"/>
+              <rect x="60" y="320" width="24" height="8" fill="#FFFFFF"/>
+              <rect x="150" y="320" width="24" height="8" fill="#FFFFFF"/>
+              <text x="117" y="384" text-anchor="middle" fill="${eActive ? '#0369A1' : '#0F172A'}" font-size="19" font-weight="900">Emerald A+B</text>
+              <text x="68" y="424" text-anchor="middle" fill="${eActive ? '#008CD6' : '#475569'}" font-size="15.5" font-weight="800">A</text>
+              <text x="166" y="424" text-anchor="middle" fill="${eActive ? '#008CD6' : '#475569'}" font-size="15.5" font-weight="800">B</text>
             </g>
 
-            <!-- Facilities Zone -->
-            <g class="map-zone ${uActive ? 'active-zone' : ''}" onclick="setVenueZone('FACILITIES')">
-              <rect x="234" y="320" width="196" height="154" rx="10"
-                fill="${uActive ? '#FEE2E2' : '#EEF2FF'}"
-                stroke="${uActive ? '#E11D48' : '#6366F1'}"
-                stroke-width="${uActive ? '4' : '2'}"/>
+            <!-- 4. LOWER RIGHT: RESTROOMS & ELEVATORS (WITH CLEAR CAD SYMBOLS & DIRECTION ARROWS) -->
+            <g class="map-zone" onclick="setVenueZone('FACILITIES')">
+              <rect x="234" y="324" width="186" height="148"
+                fill="${uActive ? '#DBEAFE' : '#F8FAFC'}"
+                stroke="${uActive ? '#008CD6' : '#0F172A'}"
+                stroke-width="${uActive ? '3.5' : '1.8'}"/>
 
-              <rect x="244" y="330" width="176" height="31" rx="8" fill="#FFFFFF" stroke="${uActive ? '#E11D48' : '#818CF8'}" stroke-width="1.5"/>
-              <text x="332" y="351" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="900">🚻 ${L('화장실 (남/여)', 'Restrooms', 'トイレ', '洗手间')}</text>
+              <!-- Restrooms Direction Arrow & Box -->
+              <rect x="244" y="334" width="166" height="42" fill="#FFFFFF" stroke="${uActive ? '#008CD6' : '#0F172A'}" stroke-width="1.6"/>
+              <line x1="254" y1="355" x2="282" y2="355" stroke="${uActive ? '#008CD6' : '#0F172A'}" stroke-width="2.5" marker-end="${uActive ? 'url(#arrBlue)' : 'url(#arrDark)'}"/>
+              <text x="290" y="361" fill="#0F172A" font-size="14.5" font-weight="900">${L('화장실 (남/여)', 'Restrooms', 'トイレ', '洗手间')}</text>
 
-              <rect x="244" y="366" width="176" height="31" rx="8" fill="#FFFFFF" stroke="${uActive ? '#E11D48' : '#818CF8'}" stroke-width="1.5"/>
-              <text x="332" y="387" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="900">🛗 ${L('엘리베이터', 'Elevators', 'エレベーター', '电梯')}</text>
+              <!-- Elevator Shaft CAD Symbol [X] + Direction Arrow -->
+              <rect x="244" y="384" width="166" height="42" fill="#FFFFFF" stroke="${uActive ? '#008CD6' : '#0F172A'}" stroke-width="1.6"/>
+              <rect x="252" y="393" width="24" height="24" fill="#F1F5F9" stroke="#0F172A" stroke-width="1.5"/>
+              <line x1="252" y1="393" x2="276" y2="417" stroke="#64748B" stroke-width="1"/>
+              <line x1="276" y1="393" x2="252" y2="417" stroke="#64748B" stroke-width="1"/>
+              <text x="284" y="411" fill="#0F172A" font-size="14.5" font-weight="900">${L('엘리베이터 →', 'Elevators →', 'エレベーター →', '电梯 →')}</text>
 
-              <rect x="244" y="402" width="176" height="31" rx="8" fill="#FFFFFF" stroke="${uActive ? '#E11D48' : '#818CF8'}" stroke-width="1.5"/>
-              <text x="332" y="423" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="900">↗ ${L('에스컬레이터', 'Escalator', 'エスカレーター', '扶梯')}</text>
-
-              <rect x="244" y="438" width="176" height="28" rx="8" fill="#FFFFFF" stroke="${uActive ? '#E11D48' : '#818CF8'}" stroke-width="1.5"/>
-              <text x="332" y="457" text-anchor="middle" fill="#0F172A" font-size="13.5" font-weight="900">${L('물품보관소', 'Cloakroom', 'クローク', '衣帽寄存')}</text>
-              ${uActive ? `<circle cx="332" cy="320" r="8" fill="#E11D48" stroke="#FFFFFF" stroke-width="3"/>` : ''}
+              <!-- Escalator & Cloakroom -->
+              <rect x="244" y="434" width="166" height="30" fill="#FFFFFF" stroke="${uActive ? '#008CD6' : '#0F172A'}" stroke-width="1.4"/>
+              <text x="327" y="454" text-anchor="middle" fill="#334155" font-size="13" font-weight="800">${L('에스컬레이터 ↓ · 물품보관소', 'Escalator ↓ · Cloakroom', 'エスカレーター ↓', '扶梯 ↓ · 衣帽寄存')}</text>
             </g>
 
-            <!-- 4. BOTTOM MAIN LOBBY BAR -->
+            <!-- 5. CLEAR LOBBY DIRECTION CORRIDOR ARROW (BOTTOM) -->
             <g class="map-zone" onclick="setVenueZone('FOYER')">
-              <rect x="10" y="486" width="420" height="44" rx="10" fill="#1D2088"/>
-              <text x="220" y="514" text-anchor="middle" fill="#FFF200" font-size="15.5" font-weight="900">▲  ${L('호텔 파라다이스 메인 로비 (1F)', 'HOTEL PARADISE MAIN LOBBY (1F)', 'ホテルパラダイス 1F メインロビー', '百乐达斯酒店 1F 主大堂')}  ▲</text>
+              <line x1="220" y1="500" x2="220" y2="454" stroke="#008CD6" stroke-width="3.5" marker-end="url(#arrBlue)"/>
+              <line x1="220" y1="472" x2="220" y2="504" stroke="#008CD6" stroke-width="3.5" marker-end="url(#arrBlue)"/>
+              <rect x="30" y="508" width="380" height="30" rx="6" fill="#0F172A"/>
+              <text x="220" y="528" text-anchor="middle" fill="#FFFFFF" font-size="14.5" font-weight="900">▼  ${L('호텔 파라다이스 메인 로비 방향 (1F)', 'TO HOTEL PARADISE MAIN LOBBY (1F)', 'ホテルパラダイス 1F メインロビー方向', '前往百乐达斯酒店主大堂方向 (1F)')}  ▼</text>
             </g>
           </svg>
         </div>`}
