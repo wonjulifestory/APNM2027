@@ -1,4 +1,4 @@
-const CACHE_NAME = 'apnm2027-v52';
+const CACHE_NAME = 'apnm2027-v53';
 const CORE_ASSETS = [
   './',
   './index.html',
