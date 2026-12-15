@@ -938,6 +938,39 @@
       justify-content: space-between;
     }
 
+    .reg-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 13.5px;
+      background: #FFFFFF;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #CBD5E1;
+    }
+    .reg-table th, .reg-table td {
+      padding: 8px 6px;
+      border: 1px solid #E2E8F0;
+      text-align: center;
+      line-height: 1.35;
+    }
+    .reg-table th {
+      background: #1D2088;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 12.5px;
+    }
+    .reg-table th.sub-th {
+      background: #EBF6FC;
+      color: #1D2088;
+      font-size: 12px;
+    }
+    .reg-table td:first-child {
+      text-align: left;
+      font-weight: 800;
+      color: #0F172A;
+      background: #F8FAFC;
+    }
     .hall-box {
       background: var(--apnm-blue-table);
       border: 1px solid var(--apnm-blue-border);
@@ -2776,6 +2809,164 @@
       switchTab('map', fromTab || (currentTab === 'venue' ? 'venue' : 'home'));
     }
 
+    let activeRegTab = '';
+
+    function setRegTab(tab) {
+      activeRegTab = tab;
+      const box = document.getElementById('registrationPageBox');
+      if (box) box.innerHTML = buildRegistrationPageHTML();
+    }
+
+    function buildRegistrationPageHTML() {
+      const rTab = activeRegTab || (lang === 'ko' ? 'KR' : 'OVERSEAS');
+      const tabs = [
+        { id: 'KR', label: L('국내 등록', 'Korean', '韓国国内', '韩国国内') },
+        { id: 'OVERSEAS', label: L('해외 등록 (USD)', 'Overseas (USD)', '海外登録 (USD)', '海外注册 (USD)') },
+        { id: 'CME', label: L('평점 안내', 'CME Credits', '単位案内', '学分说明') }
+      ];
+
+      let body = '';
+      if (rTab === 'KR') {
+        body = `
+          <div class="hall-box" style="margin-top:0;">
+            <div class="hall-title">
+              <span>📅 사전 등록 마감</span>
+              <span class="ai-badge">2027. 3. 3 까지</span>
+            </div>
+            <div class="hall-desc">
+              • APNM 2027은 인천 파라다이스시티 오프라인 중심 개최 (평점은 현장 참석 시 인정)
+            </div>
+            <a class="action-btn action-blue" style="width:100%;margin-top:10px;" target="_blank" rel="noopener" href="https://apnm.kr/sub04_02.php">
+              📝 온라인 등록 바로가기 (apnm.kr) ↗
+            </a>
+          </div>
+
+          <div class="hall-box">
+            <div class="hall-title"><span>💳 국내 등록비 안내</span></div>
+            <table class="reg-table">
+              <thead>
+                <tr>
+                  <th rowspan="2">구분</th>
+                  <th colspan="2">사전 등록 (~3/3)</th>
+                  <th colspan="2">현장 등록 (4/1~)</th>
+                </tr>
+                <tr>
+                  <th class="sub-th">전일</th>
+                  <th class="sub-th">일일(4/3)</th>
+                  <th class="sub-th">전일</th>
+                  <th class="sub-th">일일(4/3)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>평생 회원</td><td>15만</td><td>8만</td><td>20만</td><td>9만</td></tr>
+                <tr><td>전공의·전임의</td><td>6만</td><td>5만</td><td>7만</td><td>6만</td></tr>
+                <tr><td>연구원·간호사</td><td>6만</td><td>5만</td><td>7만</td><td>6만</td></tr>
+                <tr><td>비회원</td><td>20만</td><td>10만</td><td>25만</td><td>12만</td></tr>
+                <tr><td>65세↑ 평생회원</td><td colspan="4" style="font-weight:900;color:#008CD6;">무료 등록 (사무국 문의)</td></tr>
+              </tbody>
+            </table>
+            <div class="hall-desc" style="margin-top:8px;">
+              • 일일 등록(4/3 토, PG코스 포함)은 Welcome Reception 참석 불가<br/>
+              • 현장 참석 초록 발표자(제1저자): <b>등록비 50% 할인</b>
+            </div>
+          </div>
+
+          <div class="hall-box">
+            <div class="hall-title"><span>🏦 결제 및 환불 안내</span></div>
+            <div class="hall-desc">
+              • <b>신용카드</b>: 온라인 및 현장 결제 가능<br/>
+              • <b>계좌이체</b>: 국민은행 <b>358801-04-172786</b><br/>
+              &nbsp;&nbsp;(예금주: 대한소화기기능성질환 운동학회)<br/>
+              • <b>환불</b>: 3월 3일 24:00까지 <a href="mailto:info@apnm.kr" style="color:var(--apnm-blue);font-weight:700;text-decoration:none;">info@apnm.kr</a> 신청<br/>
+              • <b>등록 문의</b>: <a href="tel:025665920" style="color:var(--apnm-blue);font-weight:700;text-decoration:none;">02-566-5920</a>
+            </div>
+          </div>
+        `;
+      } else if (rTab === 'OVERSEAS') {
+        body = `
+          <div class="hall-box" style="margin-top:0;">
+            <div class="hall-title">
+              <span>📅 ${L('해외 사전 등록 마감', 'Pre-registration Deadline', '事前登録締切', '提前注册截止')}</span>
+              <span class="ai-badge">Mar 3, 2027</span>
+            </div>
+            <a class="action-btn action-blue" style="width:100%;margin-top:10px;" target="_blank" rel="noopener" href="https://apnm.kr/sub04_03.php">
+              🌐 ${L('해외 온라인 등록 (apnm.kr)', 'Online Registration (Overseas)', 'オンライン登録 (海外)', '海外在线注册 (apnm.kr)')} ↗
+            </a>
+          </div>
+
+          <div class="hall-box">
+            <div class="hall-title"><span>💳 ${L('해외 등록비 (USD)', 'Registration Fees (USD)', '参加費 (USD)', '注册费 (美元)')}</span></div>
+            <table class="reg-table">
+              <thead>
+                <tr>
+                  <th rowspan="2">Category</th>
+                  <th colspan="2">Pre (~Mar 3)</th>
+                  <th colspan="2">On-site (Apr 1~)</th>
+                </tr>
+                <tr>
+                  <th class="sub-th">Full</th>
+                  <th class="sub-th">1-Day</th>
+                  <th class="sub-th">Full</th>
+                  <th class="sub-th">1-Day</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Physician</td><td>$300</td><td>$160</td><td>$350</td><td>$180</td></tr>
+                <tr><td>Resident / Fellow / PhD</td><td>$100</td><td>$70</td><td>$150</td><td>$80</td></tr>
+                <tr><td>Nurse / Technician</td><td>$100</td><td>$60</td><td>$150</td><td>$70</td></tr>
+                <tr><td>Accompanying Person</td><td colspan="4" style="font-weight:800;">USD 100 (In-person only)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="hall-box">
+            <div class="hall-title"><span>🏦 ${L('결제 방법', 'Payment Method', 'お支払い方法', '支付方式')}</span></div>
+            <div class="hall-desc">
+              • <b>Credit Card</b>: VISA, MasterCard, JCB<br/>
+              • <b>Wire Transfer</b>: KEB HANA BANK<br/>
+              &nbsp;&nbsp;Account: <b>650-007191-319</b> · SWIFT: <b>KOEXKRSE</b><br/>
+              &nbsp;&nbsp;Holder: KSNM · Receipt: <a href="mailto:info@apnm.kr" style="color:var(--apnm-blue);font-weight:700;text-decoration:none;">info@apnm.kr</a>
+            </div>
+          </div>
+        `;
+      } else {
+        body = `
+          <div class="hall-box" style="margin-top:0;">
+            <div class="hall-title"><span>🎓 연수 평점 안내 (현장 참석 시 인정)</span></div>
+            <table class="reg-table">
+              <thead>
+                <tr>
+                  <th>구분</th>
+                  <th>금요일</th>
+                  <th>토요일</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>대한의사협회</td><td>최대 6평점</td><td>최대 6평점</td></tr>
+                <tr><td>내과전문의 평생교육</td><td>1평점</td><td>1평점</td></tr>
+                <tr><td>내과전공의 외부학술회의</td><td colspan="2">2평점 (1일 3시간↑)</td></tr>
+                <tr><td>내과분과전문의</td><td>2평점</td><td>2평점</td></tr>
+              </tbody>
+            </table>
+            <div class="hall-desc" style="margin-top:8px;">
+              • 대한의사협회: 세션 60분당 1평점 (1시간 미만 불인정)<br/>
+              • 내과전문의·전공의: 1일 3시간 이상 참석 확인 시 인정<br/>
+              • 내과분과전문의: 의협 이수확인서 사본을 대한내과학회 제출
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="floor-chip-grid" style="margin-top:0;">
+          ${tabs.map((x) => `
+            <button class="floor-room-btn ${x.id === rTab ? 'active' : ''}" onclick="setRegTab('${x.id}')">${x.label}</button>
+          `).join('')}
+        </div>
+        ${body}
+      `;
+    }
+
     function buildWelcomePageHTML() {
       return `
         <section class="venue-card">
@@ -3376,6 +3567,11 @@
         return;
       }
 
+      if (currentTab === 'registration') {
+        main.innerHTML = `<div id="registrationPageBox">${buildRegistrationPageHTML()}</div>`;
+        return;
+      }
+
       if (currentTab === 'welcome') {
         main.innerHTML = `${buildWelcomePageHTML()}`;
         return;
@@ -3403,6 +3599,11 @@
       main.innerHTML = `
         <button class="floor-map-cta" onclick="switchTab('welcome', 'venue')">
           <div class="floor-map-cta-title">Welcome Message</div>
+          <span class="floor-map-cta-arrow">›</span>
+        </button>
+
+        <button class="floor-map-cta" onclick="switchTab('registration', 'venue')">
+          <div class="floor-map-cta-title">${L('등록 안내', 'Registration', '参加登録', '注册指南')}</div>
           <span class="floor-map-cta-arrow">›</span>
         </button>
 
@@ -3520,6 +3721,7 @@
           resortmap:   { title: L('행사장 안내도', 'Resort Guide Map', 'リゾート案内図', '度假村导览图'), back: 'venue', backLabel: t.navInfo },
           weather:     { title: L('지역 날씨', 'Local Weather', '現地天気', '当地天气'), back: 'home', backLabel: t.navHome },
           welcome:     { title: 'Welcome Message', back: 'venue', backLabel: t.navInfo },
+          registration:{ title: L('등록 안내', 'Registration', '参加登録', '注册指南'), back: 'venue', backLabel: t.navInfo },
           directions:  { title: L('오시는 길', 'Directions & Shuttle', 'アクセス・シャトル', '交通与班车'), back: 'venue', backLabel: t.navInfo },
           general:     { title: L('일반 안내', 'General Information', '一般案内', '实用信息'), back: 'venue', backLabel: t.navInfo },
           secretariat: { title: L('홈페이지 · 사무국', 'Website & Secretariat', '公式サイト・事務局', '官网与秘书处'), back: 'venue', backLabel: t.navInfo }
