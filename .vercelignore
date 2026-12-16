@@ -1,0 +1,7 @@
+promo/
+screenshots/
+android-app/
+.github/
+.git/
+node_modules/
+*.md
