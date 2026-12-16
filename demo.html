@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>APNM 2027 앱 시연 영상</title>
+  <meta name="theme-color" content="#0D1B4C" />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: linear-gradient(160deg, #09122E 0%, #16286B 55%, #008CD6 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 14px calc(24px + env(safe-area-inset-bottom));
+    }
+    .wrap {
+      width: 100%;
+      max-width: 440px;
+      text-align: center;
+    }
+    .brand {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      margin: 0 0 18px;
+      font-size: 14.5px;
+      color: #CFE9FF;
+      font-weight: 600;
+    }
+    .player-stage {
+      position: relative;
+      width: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #0B1433;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+      border: 2px solid rgba(255, 255, 255, 0.22);
+    }
+    video {
+      width: 100%;
+      max-height: 72dvh;
+      display: block;
+      background: #0B1433;
+    }
+    .play-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 18, 46, 0.72);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      gap: 14px;
+      cursor: pointer;
+    }
+    .play-overlay.hidden { display: none; }
+    .giant-play-btn {
+      width: 100%;
+      max-width: 340px;
+      min-height: 86px;
+      padding: 20px 22px;
+      border: none;
+      border-radius: 20px;
+      background: #FFF200;
+      color: #0F172A;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 12px 32px rgba(255, 242, 0, 0.38);
+      transition: transform 0.12s ease;
+    }
+    .giant-play-btn:active { transform: scale(0.97); }
+    .play-hint {
+      font-size: 14px;
+      color: #E0F2FE;
+      font-weight: 700;
+    }
+    .action-row {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .big-install-btn {
+      width: 100%;
+      min-height: 62px;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: #008CD6;
+      color: #FFFFFF;
+      font-size: 18px;
+      font-weight: 900;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 18px rgba(0, 140, 214, 0.35);
+    }
+    .big-install-btn:active { background: #0077B8; color: #FFF200; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="brand">APNM 2027 MOBILE APP</div>
+    <h1>시연 영상 (음성 설명)</h1>
+    <p class="sub">아래 큰 버튼을 누르면 소리가 켜진 상태로 바로 재생됩니다</p>
+
+    <div class="player-stage">
+      <video id="demoVideo" playsinline controls preload="metadata" poster="./assets/apnm2027_poster.webp">
+        <source src="./demo.mp4" type="video/mp4" />
+      </video>
+
+      <div id="playOverlay" class="play-overlay" onclick="startWithSound()">
+        <button type="button" class="giant-play-btn">🔊 소리 켜고 재생 ▶</button>
+        <div class="play-hint">한국어 음성 안내 · 모바일 전체화면 최적화</div>
+      </div>
+    </div>
+
+    <div class="action-row">
+      <a class="big-install-btn" href="./install">📲 APNM 2027 앱 바로 설치하기</a>
+    </div>
+  </main>
+
+  <script>
+    const vid = document.getElementById('demoVideo');
+    const ov = document.getElementById('playOverlay');
+
+    function startWithSound() {
+      ov.classList.add('hidden');
+      vid.muted = false;
+      vid.volume = 1.0;
+      vid.play().catch(() => {});
+    }
+
+    vid.addEventListener('play', () => {
+      ov.classList.add('hidden');
+    });
+  </script>
+</body>
+</html>
